@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pura, página inicial, Serra 2.0</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500&amp;family=Instrument+Serif:ital@0;1&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EFECF4}
+a{color:inherit}a:hover{opacity:.85}
+@keyframes pFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+@keyframes lineIn{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.pill{animation:pFloat 6s ease-in-out infinite}.pill2{animation-delay:-2s}.pill3{animation-delay:-4s}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}.d4{animation-delay:.6s}
+.kb{animation:kb 18s ease-in-out infinite alternate}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.bar{transform-origin:left;animation:grow 6s linear both}
+.floaty{animation:rise .9s cubic-bezier(.2,.7,.2,1) .6s both,pFloat 7s ease-in-out 1.6s infinite}
+.grid>div{transform-origin:top;animation:lineIn 1.6s cubic-bezier(.2,.7,.2,1) both}
+@supports (animation-timeline: view()){.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important}}
+/*serra*/
+.sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 28%,rgba(96,128,214,.42) 40%,rgba(146,104,214,.40) 48%,rgba(201,160,74,.26) 55%,transparent 66%);background-size:260% 100%;mix-blend-mode:screen;animation:sheen 11s ease-in-out infinite alternate}
+@keyframes sheen{from{background-position:100% 0}to{background-position:0 0}}
+.stone{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 20% 30%,#3a2d57 0%,#1a1326 55%,#0f0b18 100%)}
+.stone::before{content:"";position:absolute;inset:-20%;background:conic-gradient(from 200deg at 60% 55%,rgba(80,110,210,.0),rgba(80,110,210,.55),rgba(150,100,220,.5),rgba(201,160,74,.35),rgba(80,110,210,.0) 60%);filter:blur(28px);animation:drift 14s ease-in-out infinite alternate}
+.stone::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(160deg,rgba(255,255,255,.05) 0 2px,transparent 2px 22px);mix-blend-mode:overlay}
+@keyframes drift{from{transform:translate(-6%,-4%) rotate(-6deg)}to{transform:translate(6%,4%) rotate(8deg)}}
+div[role="img"]:not(.stone) img{filter:grayscale(1) contrast(1.04)}
+div[role="img"]:not(.stone)::after{content:"";position:absolute;inset:0;background:#4B3C7A;mix-blend-mode:color;opacity:.6;pointer-events:none;z-index:1}
+div[role="img"]>*:not(img){z-index:2}
+@media (prefers-reduced-motion: reduce){.sheen,.stone::before{animation:none!important}}
+/*drawer*/
+.mnav{display:none}
+.mnav summary{list-style:none;cursor:pointer;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(239,236,244,0.5);display:inline-flex;align-items:center;gap:12px;color:#EFECF4;font-weight:600;font-size:15px;position:relative;z-index:1101;background:#241B33}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav .mclose{display:none}
+.mnav[open] .mopen{display:none}.mnav[open] .mclose{display:inline}
+.mico{position:relative;width:16px;height:12px}.mico::before,.mico::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:currentColor;transition:transform .3s,top .3s}.mico::before{top:1px}.mico::after{top:9px}
+.mnav[open] .mico::before{top:5px;transform:rotate(45deg)}.mnav[open] .mico::after{top:5px;transform:rotate(-45deg)}
+.mnav[open] summary{position:fixed;top:18px;right:20px}
+.mnav .sheet{position:fixed;inset:0;z-index:1100;background:#241B33;color:#EFECF4;padding:96px 28px 36px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:40px;overflow-y:auto;animation:sheetIn .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes sheetIn{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+.mnav .big{display:block;font-family:'Instrument Serif', serif; font-weight: 400; letter-spacing: -0.005em;font-size:clamp(28px,8.4vw,56px);line-height:1.05;text-transform:none;text-decoration:none;color:#EFECF4;padding:16px 0;border-top:1px solid rgba(239,236,244,0.25);animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+.mnav .big:last-child{border-bottom:1px solid rgba(239,236,244,0.25)}
+.mnav .big:nth-child(2){animation-delay:.06s}.mnav .big:nth-child(3){animation-delay:.12s}.mnav .big:nth-child(4){animation-delay:.18s}
+.mnav .big[aria-current]{text-decoration:underline;text-decoration-color:#C9A04A;text-decoration-thickness:2px;text-underline-offset:8px}
+.sheet-foot{display:flex;flex-direction:column;gap:18px;animation:rise .6s cubic-bezier(.2,.7,.2,1) .24s both}
+.sheet-cta{align-self:flex-start;text-decoration:none;background:#EFECF4;color:#241B33;border-bottom:3px solid #C9A04A;border-radius:10px;padding:16px 24px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;font-weight:600}
+.sheet-foot p{margin:0;font-size:15px;color:#EFECF4;opacity:.9}
+@media (max-width: 900px){
+.mnav{display:block}
+header nav[aria-label="Principal"],header>a[href*="whatsapp"]{display:none!important}
+header{flex-wrap:nowrap!important}
+}
+@media (min-width: 901px){.c-grid{grid-template-columns:1fr 1fr!important;grid-template-areas:"a b" "a c"}.c-img1{grid-area:a}.c-text{grid-area:b}.c-img2{grid-area:c}}
+/*resp*/
+@media (max-width: 900px){
+header{padding:20px 20px!important}
+header nav[aria-label="Principal"]{order:3;width:100%;flex-wrap:nowrap!important;gap:22px!important;overflow-x:auto;white-space:nowrap;font-size:14px!important;padding-bottom:4px}
+.pill{display:none!important}
+[style*="grid-template-columns: 1fr auto 1fr"]{grid-template-columns:1fr!important;text-align:left}
+[style*="text-align: right"]{text-align:left!important}
+[style*="0 0 auto; max-width"]{margin:0!important}
+header nav[aria-label="Principal"]{gap:18px!important}
+[style*="height: 724px"],[style*="height: 740px"]{height:auto!important;min-height:0!important}
+div[role="img"][style*="height: 724px"]{height:380px!important}
+div[role="img"][style*="height: 560px"],div[role="img"][style*="height: 400px"]{height:380px!important}
+[style*="height: 224px"]{height:auto!important;min-height:248px;padding-bottom:20px!important}
+[style*="min-height: 760px"]{min-height:0!important}
+[style*="min-height: 620px"]{min-height:0!important}
+}
+@media (max-width: 600px){
+#explore [style*="border-radius: 16px; padding"][style*="height: 724px"]{min-height:752px!important}
+[style*="height: 224px"]{min-height:368px!important}
+#explore .rise span[style*="border-radius: 999px"]{padding:6px 12px!important;font-size:14px!important}
+#explore [style*="border-radius: 16px; padding: 8px 28px"]{padding:4px 20px!important;min-width:0}
+#explore button[aria-expanded]>span:nth-child(2){font-size:22px!important;overflow-wrap:anywhere}
+#explore button[aria-expanded]>span:last-child{width:36px!important;height:36px!important}
+#explore div>*{min-width:0}
+button[aria-expanded]>span:nth-child(3){display:none}
+button[aria-expanded]{gap:14px!important}
+[style*="padding: 0 0 0 44px"]{padding-left:0!important}
+[style*="padding: 40px"]{padding:28px 22px!important}
+[style*="padding: 32px"]{padding:24px 20px!important}
+[style*="padding: 48px 48px 0"]{padding:32px 22px 0!important}
+div[role="img"][style*="height"]{height:300px!important}
+.floaty[style*="height: 380px"]{height:260px!important}
+}
+</style>
+<style>
+
+:root{--p:#E6E1DB;--p2:#EFEBE6;--i:#2B2238;--t:#3D3546;--m:#5F566A;--l:#CEC6BE;--b:#2F2541}
+body,.s2{background:var(--p)}
+.s2{font-family:'DM Sans',system-ui,sans-serif;color:var(--t);font-size:17px;line-height:1.6}
+.s2 div[role="img"] img{filter:grayscale(1) contrast(.92) brightness(1.06)!important}.s2 div[role="img"]::after{background:#6A5F86!important;opacity:.22!important}.s2 div.s2-hr[role="img"] img{filter:none!important}.s2 div.s2-hr[role="img"]::after{display:none!important}
+.s2-w{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.s2-d{font-family:'Newsreader',serif;font-weight:300;letter-spacing:-.015em;line-height:1.04;color:var(--i)}
+.s2-head{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px clamp(20px,4vw,56px);max-width:1440px;margin:0 auto;box-sizing:border-box}
+.s2-head a{color:var(--i);text-decoration:none}
+.s2-nav{display:flex;gap:32px;font-size:15px}
+.s2-nav a{min-height:44px;display:inline-flex;align-items:center;border-bottom:1px solid transparent;transition:border-color .3s}
+.s2-nav a:hover{border-color:var(--i)}
+.s2 .mnav summary{background:transparent;color:var(--i);border-color:rgba(43,34,56,.4)}
+.s2 .mnav[open] summary{background:var(--i);color:var(--p)}
+.s2 .mnav .sheet{background:var(--i)}
+.s2-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(760px,86vh);max-width:1440px;margin:0 auto}
+.s2-hl{display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:clamp(40px,8vw,120px) clamp(20px,4vw,56px) 48px}
+.s2-h1{margin:0;font-size:clamp(52px,6.4vw,96px)}
+.s2-lead{margin:40px 0 0;max-width:440px;font-size:19px;color:var(--t)}
+.s2-btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;margin-top:36px;background:var(--b);color:#F2EEF5;text-decoration:none;font-size:16px;transition:background .3s}
+.s2-btn:hover{background:#1E1729}
+.s2-btn.ghost{background:transparent;color:var(--i);border:1px solid var(--i)}
+.s2-loc{margin:0;font-size:15px;color:var(--m)}
+.s2-hr{position:relative;overflow:hidden;background:#8E86A6}
+.s2-hr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.s2-sec{padding:clamp(72px,10vw,136px) 0;border-top:1px solid var(--l)}
+.s2-eye{margin:0 0 20px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--m)}
+.s2-h2{margin:0;font-size:clamp(38px,4.4vw,64px)}
+.s2-two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
+.s2-two>div:first-child p{margin:24px 0 0;max-width:420px}
+.s2-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--i)}
+.s2-list li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:24px 0;border-bottom:1px solid var(--l)}
+.s2-list .n{font-size:14px;color:var(--m);padding-top:8px}
+.s2-list h3{margin:0 0 6px;font-family:'Newsreader',serif;font-weight:300;letter-spacing:-.015em;line-height:1.04;font-size:28px;color:var(--i)}
+.s2-list p{margin:0;font-size:16px}
+.s2-pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px);margin-top:clamp(56px,8vw,96px)}
+.s2-pic{margin:0}
+.s2-ph{position:relative;overflow:hidden;aspect-ratio:4/3;background:#C9C1BA}
+.s2-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.s2-pic:hover .s2-ph img{transform:scale(1.03)}
+.s2-pic figcaption{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding-top:18px}
+.s2-pic figcaption span{font-size:14px;color:var(--m);padding-top:6px}
+.s2-pic figcaption b{display:block;font-family:'Newsreader',serif;font-weight:300;letter-spacing:-.015em;line-height:1.04;font-size:26px;font-weight:300;color:var(--i)}
+.s2-cap{position:absolute;left:12px;bottom:10px;font-size:12px;color:#fff;background:rgba(43,34,56,.7);padding:2px 8px}
+.s2-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(40px,6vw,72px);border-top:1px solid var(--i)}
+.s2-g{padding:32px 32px 36px 0;border-bottom:1px solid var(--l)}
+.s2-g:nth-child(even){padding:32px 0 36px 32px;border-left:1px solid var(--l)}
+.s2-g h3{margin:0 0 10px;font-family:'Newsreader',serif;font-weight:300;letter-spacing:-.015em;line-height:1.04;font-size:clamp(28px,2.6vw,36px);color:var(--i)}
+.s2-g p{margin:0 0 16px;font-size:16px}
+.s2-g ul{margin:0;padding:0;list-style:none;font-size:16px;color:var(--i)}
+.s2-g li{padding:6px 0;display:flex;gap:12px;align-items:baseline}
+.s2-g li::before{content:"";width:14px;height:1px;background:var(--m);flex:none;transform:translateY(-4px)}
+.s2-g .eq{margin:16px 0 0;font-size:14px;color:var(--m)}
+.s2-team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--i)}
+.s2-team div{padding:24px 0;border-bottom:1px solid var(--l)}
+.s2-team b{display:block;font-family:'Newsreader',serif;font-weight:300;letter-spacing:-.015em;line-height:1.04;font-size:28px;font-weight:300;color:var(--i)}
+.s2-team span{font-size:15px;color:var(--m)}
+.s2-casa{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:end}
+.s2-casa .s2-ph{aspect-ratio:16/11}
+.s2-casa p{margin:0 0 16px}
+.s2-addr{margin:24px 0 0;font-family:'Newsreader',serif;font-weight:300;letter-spacing:-.015em;line-height:1.04;font-size:clamp(24px,2.2vw,30px);color:var(--i)}
+.s2-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.s2-ctas .s2-btn{margin-top:28px}
+.s2-foot{background:var(--p2);border-top:1px solid var(--l)}
+.s2-fg{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px;padding:72px 0 40px}
+.s2-fg h4{margin:0 0 14px;font-size:14px;font-weight:500;color:var(--i)}
+.s2-fg a,.s2-fg p{display:block;margin:0 0 8px;font-size:15px;color:var(--t);text-decoration:none}
+.s2-fg a:hover{color:var(--i);text-decoration:underline}
+.s2-legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:20px 0 28px;border-top:1px solid var(--l);font-size:13px;color:var(--m)}
+.s2-land{position:relative;overflow:hidden;height:clamp(160px,20vw,300px)}.s2-land img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 65%;filter:saturate(.75)}
+@media (max-width:960px){.s2-nav{display:none}.s2-hero,.s2-two,.s2-casa{grid-template-columns:1fr}.s2-hr{min-height:420px}.s2-fg{grid-template-columns:1fr 1fr}}
+@media (min-width:961px){.s2 .mnav{display:none!important}}
+@media (max-width:640px){.s2-pics,.s2-grid,.s2-team,.s2-fg{grid-template-columns:1fr}.s2-g,.s2-g:nth-child(even){padding:28px 0;border-left:0}.s2-hr{min-height:340px}}
+
+</style>
+
+<style>html{scroll-behavior:smooth} @media (max-width:600px){nav[aria-label="Versões da página"]{justify-content:flex-start!important;font-size:13px!important} nav[aria-label="Versões da página"]>span{display:none}}</style>
+</head>
+<body>
+<nav aria-label="Versões da página" style="position: sticky; top: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 12px; background: rgba(26,20,18,0.9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.14); font-family: system-ui, sans-serif; font-size: 14px; color: #FFFFFF; overflow-x: auto; white-space: nowrap">
+<span style="opacity: 0.85; margin-right: 6px">Escolha a versão</span><a href="laboratorio.html" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; min-height: 36px; display: inline-flex; align-items: center; color: #FFFFFF">Laboratório</a><a href="sinete.html" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; min-height: 36px; display: inline-flex; align-items: center; color: #FFFFFF">Sinete</a><a href="editorial.html" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; min-height: 36px; display: inline-flex; align-items: center; color: #FFFFFF">Editorial</a><a href="serra.html" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; min-height: 36px; display: inline-flex; align-items: center; color: #FFFFFF">Serra</a><a href="serra-2.html" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; min-height: 36px; display: inline-flex; align-items: center; background: #FFFFFF; color: #1A1412; font-weight: 600" aria-current="page">Serra 2.0</a></nav>
+
+<div style="background: #E6E1DB">
+<div class="s2">
+<header class="s2-head"><a href="#inicio" aria-label="Pura, início" style="display: flex; align-items: center; min-height: 44px"><svg role="img" aria-label="Pura" style="height: 40px; width: auto; display: block" viewBox="-4 -86 391.4 150" fill="currentColor"><path d="M6.0 55.0Q5.4 55.0 5.4 53.8Q5.4 52.6 6.0 52.6Q13.600000000000001 52.6 15.9 50.0Q18.2 47.400000000000006 18.2 38.800000000000004V-54.800000000000004Q18.2 -61.6 16.7 -64.7Q15.200000000000001 -67.8 11.200000000000001 -67.8Q9.4 -67.8 6.800000000000001 -67.1Q4.2 -66.4 1.0 -64.8Q0.2 -64.60000000000001 -0.30000000000000004 -65.7Q-0.8 -66.8 -0.2 -67.0L23.8 -78.60000000000001Q24.400000000000002 -79.0 25.200000000000003 -79.0Q27.8 -79.0 29.8 -74.4Q31.8 -69.8 31.8 -60.800000000000004V38.800000000000004Q31.8 44.400000000000006 33.2 47.400000000000006Q34.6 50.400000000000006 38.7 51.5Q42.800000000000004 52.6 51.0 52.6Q51.6 52.6 51.6 53.8Q51.6 55.0 51.0 55.0Q45.6 55.0 39.0 54.8Q32.4 54.6 25.0 54.6Q19.6 54.6 14.600000000000001 54.8Q9.600000000000001 55.0 6.0 55.0ZM51.6 2.6Q44.0 2.6 38.3 1.0Q32.6 -0.6000000000000001 25.200000000000003 -5.0L29.400000000000002 -16.400000000000002Q34.6 -10.200000000000001 40.7 -6.000000000000001Q46.800000000000004 -1.8 57.0 -1.8Q67.0 -1.8 73.5 -10.700000000000001Q80.0 -19.6 80.0 -36.800000000000004Q80.0 -53.800000000000004 72.4 -62.5Q64.8 -71.2 54.2 -71.2Q45.800000000000004 -71.2 39.5 -66.6Q33.2 -62.0 27.200000000000003 -55.400000000000006L25.400000000000002 -57.2Q35.6 -69.0 45.0 -74.4Q54.400000000000006 -79.80000000000001 64.0 -79.80000000000001Q72.4 -79.80000000000001 79.4 -75.5Q86.4 -71.2 90.7 -63.0Q95.0 -54.800000000000004 95.0 -43.0Q95.0 -30.6 90.9 -21.900000000000002Q86.80000000000001 -13.200000000000001 80.10000000000001 -7.800000000000001Q73.4 -2.4000000000000004 66.0 0.09999999999999987Q58.6 2.6 51.6 2.6ZM147.2 1.8Q137.0 1.8 131.1 -4.7Q125.2 -11.200000000000001 125.2 -22.8V-53.0Q125.2 -60.6 123.9 -64.0Q122.60000000000001 -67.4 119.2 -67.4Q116.60000000000001 -67.4 113.0 -65.60000000000001Q112.2 -65.2 111.7 -66.4Q111.2 -67.60000000000001 112.0 -67.8L135.6 -78.80000000000001Q136.0 -79.0 136.4 -79.0Q137.2 -79.0 138.0 -78.4Q138.8 -77.80000000000001 138.8 -77.0V-30.400000000000002Q138.8 -18.8 142.9 -13.3Q147.0 -7.800000000000001 155.4 -7.800000000000001Q162.60000000000002 -7.800000000000001 169.70000000000002 -12.0Q176.8 -16.2 181.8 -23.0L182.8 -20.8Q174.4 -9.600000000000001 165.7 -3.900000000000001Q157.0 1.8 147.2 1.8ZM191.60000000000002 -77.0V-22.0Q191.60000000000002 -15.200000000000001 193.10000000000002 -12.200000000000001Q194.60000000000002 -9.200000000000001 198.2 -9.200000000000001Q200.0 -9.200000000000001 202.3 -9.900000000000002Q204.60000000000002 -10.600000000000001 208.0 -12.0Q208.8 -12.4 209.3 -11.3Q209.8 -10.200000000000001 209.2 -9.8L184.4 2.0Q184.0 2.2 183.4 2.2Q181.8 2.2 179.9 -2.3000000000000003Q178.0 -6.800000000000001 178.0 -15.200000000000001V-53.0Q178.0 -60.6 176.6 -64.0Q175.2 -67.4 172.0 -67.4Q169.4 -67.4 165.60000000000002 -65.60000000000001Q165.0 -65.2 164.5 -66.4Q164.0 -67.60000000000001 164.8 -67.8L188.4 -78.80000000000001Q188.8 -79.0 189.2 -79.0Q189.8 -79.0 190.70000000000002 -78.4Q191.60000000000002 -77.80000000000001 191.60000000000002 -77.0ZM247.40000000000003 -54.2 246.20000000000002 -56.400000000000006Q253.8 -65.60000000000001 258.8 -70.4Q263.8 -75.2 267.4 -77.1Q271.0 -79.0 274.20000000000005 -79.0Q278.40000000000003 -79.0 282.6 -76.4Q286.8 -73.8 286.8 -69.8Q286.8 -66.8 284.8 -64.7Q282.8 -62.6 279.40000000000003 -62.6Q276.20000000000005 -62.6 274.30000000000007 -64.4Q272.40000000000003 -66.2 270.5 -67.9Q268.6 -69.60000000000001 265.40000000000003 -69.60000000000001Q263.8 -69.60000000000001 261.8 -68.60000000000001Q259.8 -67.60000000000001 256.5 -64.30000000000001Q253.20000000000002 -61.0 247.40000000000003 -54.2ZM226.20000000000002 0.0Q225.60000000000002 0.0 225.60000000000002 -1.2000000000000002Q225.60000000000002 -2.4000000000000004 226.20000000000002 -2.4000000000000004Q233.40000000000003 -2.4000000000000004 235.70000000000005 -5.1000000000000005Q238.00000000000003 -7.800000000000001 238.00000000000003 -16.2V-55.2Q238.00000000000003 -61.6 236.50000000000003 -64.60000000000001Q235.00000000000003 -67.60000000000001 231.40000000000003 -67.60000000000001Q229.40000000000003 -67.60000000000001 226.8 -66.9Q224.20000000000002 -66.2 220.8 -64.8Q220.00000000000003 -64.4 219.60000000000002 -65.5Q219.20000000000002 -66.60000000000001 219.8 -67.0L244.40000000000003 -78.80000000000001Q245.20000000000002 -79.0 245.60000000000002 -79.0Q247.40000000000003 -79.0 249.60000000000002 -74.6Q251.8 -70.2 251.8 -62.0V-16.2Q251.8 -10.600000000000001 253.3 -7.600000000000001Q254.8 -4.6000000000000005 258.9 -3.5000000000000004Q263.0 -2.4000000000000004 270.8 -2.4000000000000004Q271.40000000000003 -2.4000000000000004 271.40000000000003 -1.2000000000000002Q271.40000000000003 0.0 270.8 0.0Q265.6 0.0 259.0 -0.2Q252.40000000000003 -0.4 245.00000000000003 -0.4Q239.60000000000002 -0.4 234.70000000000002 -0.2Q229.8 0.0 226.20000000000002 0.0ZM362.6 1.2000000000000002Q361.80000000000007 1.6 360.80000000000007 1.6Q357.80000000000007 1.6 355.1 -2.9000000000000004Q352.40000000000003 -7.4 352.40000000000003 -15.8V-52.400000000000006Q352.40000000000003 -64.8 349.30000000000007 -70.1Q346.20000000000005 -75.4 340.80000000000007 -75.4Q335.8 -75.4 332.8 -72.7Q329.8 -70.0 328.5 -66.5Q327.20000000000005 -63.0 326.6 -60.0Q326.20000000000005 -56.2 324.30000000000007 -53.6Q322.40000000000003 -51.0 318.00000000000006 -51.0Q314.00000000000006 -51.0 312.20000000000005 -53.0Q310.40000000000003 -55.0 310.40000000000003 -57.400000000000006Q310.40000000000003 -61.6 314.30000000000007 -65.4Q318.20000000000005 -69.2 324.20000000000005 -72.4Q330.20000000000005 -75.60000000000001 336.70000000000005 -77.4Q343.20000000000005 -79.2 348.40000000000003 -79.2Q356.6 -79.2 361.30000000000007 -73.9Q366.00000000000006 -68.60000000000001 366.00000000000006 -58.400000000000006V-21.6Q366.00000000000006 -15.0 367.80000000000007 -11.8Q369.6 -8.6 373.6 -8.6Q377.00000000000006 -8.6 382.40000000000003 -10.8Q383.20000000000005 -11.200000000000001 383.70000000000005 -10.100000000000001Q384.20000000000005 -9.0 383.20000000000005 -8.6ZM325.8 1.4000000000000001Q317.8 1.4000000000000001 313.70000000000005 -2.6Q309.6 -6.6000000000000005 309.6 -12.600000000000001Q309.6 -17.400000000000002 312.20000000000005 -20.700000000000003Q314.8 -24.0 319.70000000000005 -26.6Q324.6 -29.200000000000003 331.6 -31.8L354.40000000000003 -40.2L355.00000000000006 -37.6L336.8 -30.200000000000003Q333.8 -29.0 331.3 -27.4Q328.8 -25.8 327.20000000000005 -23.5Q325.6 -21.200000000000003 325.6 -18.0Q325.6 -13.200000000000001 328.80000000000007 -10.100000000000001Q332.00000000000006 -7.0 336.6 -7.0Q338.40000000000003 -7.0 340.40000000000003 -7.6000000000000005Q342.40000000000003 -8.200000000000001 345.20000000000005 -9.8L357.00000000000006 -17.2L357.40000000000003 -14.4L342.80000000000007 -4.800000000000001Q338.20000000000005 -1.4000000000000001 334.30000000000007 0.0Q330.40000000000003 1.4000000000000001 325.8 1.4000000000000001Z"/></svg></a>
+<nav class="s2-nav" aria-label="Principal"><a href="#consulta">A consulta</a><a href="#explore">Atendimentos</a><a href="#equipe">Equipe</a><a href="#onde">Onde estamos</a></nav>
+<details class="mnav">
+<summary><span class="mopen">Menu</span><span class="mclose">Fechar</span><span aria-hidden="true" class="mico"></span></summary>
+<div class="sheet">
+<nav aria-label="Menu">
+<a class="big" href="#consulta">A consulta</a>
+<a class="big" href="#explore">Atendimentos</a>
+<a class="big" href="#equipe">Equipe</a>
+<a class="big" href="#onde">Onde estamos</a>
+</nav>
+<div class="sheet-foot">
+<a href="https://api.whatsapp.com/send?phone=+5524993954234" class="sheet-cta">Agendar pelo WhatsApp</a>
+<p>Rua Gomes Porto, 225, sala 505<br>Três Rios, RJ</p>
+</div>
+</div>
+</details></header>
+<section id="inicio" class="s2-hero">
+<div class="s2-hl">
+<div><h1 class="s2-h1 s2-d rise">Perto,<br>com atenção.</h1>
+<p class="s2-lead rise d1">Consulta médica de dermatologia com tempo para ouvir a sua história e examinar a pele com calma.</p>
+<a class="s2-btn rise d2" href="https://api.whatsapp.com/send?phone=+5524993954234">Agendar pelo WhatsApp</a></div>
+<p class="s2-loc rise d3">Três Rios, RJ<br>Em breve, também em Itaipava</p>
+</div>
+<div class="s2-hr" role="img" aria-label="Montanhas da serra com névoa ao amanhecer"><img src="img/serra2-hero.jpg" alt=""></div>
+</section>
+<section id="consulta" class="s2-sec"><div class="s2-w">
+<div class="s2-two"><div><p class="s2-eye">A consulta</p><h2 class="s2-h2 s2-d reveal">Como é a consulta</h2><p>A médica ouve a sua história, examina a pele inteira e explica o que observou sem termos técnicos desnecessários. A conversa sobre tratamento vem depois, se fizer sentido.</p></div>
+<ol class="s2-list reveal"><li><span class="n">01</span><div><h3>60 min</h3><p>De consulta prevista. Tempo para você contar a sua história sem olhar para o relógio. O retorno tem 30 minutos previstos.</p></div></li><li><span class="n">02</span><div><h3>Pele inteira</h3><p>Examinada em toda consulta. Mesmo que você venha por causa de uma mancha ou de uma pinta, a médica examina a pele toda.</p></div></li><li><span class="n">03</span><div><h3>Cada etapa</h3><p>Explicada enquanto acontece. Você pode perguntar quantas vezes precisar. Esse tempo já está previsto na consulta.</p></div></li><li><span class="n">04</span><div><h3>Com você</h3><p>A indicação parte da necessidade. Se a melhor indicação for esperar ou não fazer nada, a médica diz isso com clareza.</p></div></li></ol></div>
+<div class="s2-pics"><figure class="s2-pic reveal"><div class="s2-ph" role="img" aria-label="Imagem ilustrativa da sala de preparo"><img src="img/toalhas.jpg" alt=""><span class="s2-cap">Imagem ilustrativa</span></div><figcaption><span>01</span><div><b>Preparo</b>A equipe retira a maquiagem e faz as fotografias clínicas, avisando antes de cada passo.</div></figcaption></figure><figure class="s2-pic reveal"><div class="s2-ph" role="img" aria-label="Imagem ilustrativa da lente e do papel do plano"><img src="img/mesa.jpg" alt=""><span class="s2-cap">Imagem ilustrativa</span></div><figcaption><span>02</span><div><b>Exame</b>Com a lente e as fotografias, a médica mostra o que encontrou na sua pele.</div></figcaption></figure></div>
+</div></section>
+<section id="explore" class="s2-sec"><div class="s2-w">
+<div class="s2-two" style="align-items: end"><div><p class="s2-eye">Atendimentos</p><h2 class="s2-h2 s2-d reveal">O cuidado na Pura</h2></div><p style="margin: 0; max-width: 560px">Os atendimentos estão organizados em quatro grupos, com os procedimentos e os equipamentos de cada um. A indicação é feita na consulta.</p></div>
+<div class="s2-grid"><article class="s2-g reveal"><h3>Consulta e diagnóstico</h3><p>A primeira consulta e os exames que ajudam no diagnóstico, como o ultrassom da pele.</p><ul aria-label="Atendimentos de consulta e diagnóstico"><li>Consulta dermatológica</li><li>Ultrassom dermatológico</li><li>Tricologia</li></ul><p class="eq">Equipamentos: Ultrassom dermatológico e fotografias clínicas</p></article><article class="s2-g reveal"><h3>Manchas e textura</h3><p>Manchas, marcas de acne e mudanças na textura. O tratamento depende da causa, que é avaliada antes.</p><ul aria-label="Atendimentos de manchas e textura"><li>Manchas, melasma e olheiras</li><li>Cicatrizes, acne e estrias</li><li>Peeling</li><li>Microagulhamento</li></ul><p class="eq">Equipamentos: Laser Fotona [confirmar indicações]</p></article><article class="s2-g reveal"><h3>Linhas e firmeza</h3><p>Linhas de expressão e perda de firmeza. Dá para conversar sobre o assunto sem decidir nada no mesmo dia.</p><ul aria-label="Atendimentos de linhas e firmeza"><li>Rugas e linhas de expressão</li><li>Toxina botulínica</li><li>Bioestimuladores de colágeno</li><li>Flacidez</li></ul><p class="eq">Equipamentos: Laser Fotona e bioestimuladores [confirmar]</p></article><article class="s2-g reveal"><h3>Corpo e outros cuidados</h3><p>Atendimentos para o corpo e outros procedimentos feitos na clínica.</p><ul aria-label="Atendimentos de corpo e outros cuidados"><li>Celulite</li><li>Drenagem linfática</li><li>Remoção de tatuagem</li></ul><p class="eq">Equipamentos: [Confirmar equipamentos usados]</p></article></div>
+</div></section>
+<section id="equipe" class="s2-sec"><div class="s2-w s2-two">
+<div><p class="s2-eye">Equipe</p><h2 class="s2-h2 s2-d reveal">Quem atende</h2></div>
+<div class="s2-team reveal"><div><b>Dra. Priscila Canellas</b><span>Médica e diretora técnica, CRM-RJ [confirmar]</span></div><div><b>[Demais profissionais]</b><span>Nome, função e registro, [confirmar]</span></div></div>
+</div></section>
+<section id="casa" class="s2-sec"><div class="s2-w s2-casa">
+<div class="s2-ph reveal" role="img" aria-label="Imagem ilustrativa da recepção da clínica"><img src="img/recepcao.jpg" alt=""><span class="s2-cap">Imagem ilustrativa, não é foto da clínica</span></div>
+<div><p class="s2-eye">A casa</p><h2 class="s2-h2 s2-d reveal" style="margin-bottom: 24px">A clínica</h2><p>A Pura é um consultório médico de dermatologia em Três Rios. O nome é da casa, e não de uma pessoa, e cada profissional assina o próprio trabalho.</p><p>O nome vem da sala de preparo, onde a pele é vista sem maquiagem antes de qualquer decisão.</p></div>
+</div></section>
+<section id="onde" class="s2-sec"><div class="s2-w s2-two">
+<div><p class="s2-eye">Endereço</p><h2 class="s2-h2 s2-d reveal">Onde estamos</h2><p class="s2-addr">Rua Gomes Porto, 225, sala 505<br>Três Rios, RJ</p><p style="color: #5F566A">[Horário de atendimento]</p>
+<div class="s2-ctas"><a class="s2-btn" href="https://api.whatsapp.com/send?phone=+5524993954234">Agendar pelo WhatsApp</a><a class="s2-btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Gomes+Porto+225+Tres+Rios+RJ">Ver no mapa</a></div></div>
+<div class="s2-ph reveal" role="img" aria-label="Imagem ilustrativa de um corredor da clínica"><img src="img/corredor.jpg" alt=""><span class="s2-cap">Imagem ilustrativa, não é foto da clínica</span></div>
+</div></section>
+<footer class="s2-foot"><div class="s2-w">
+<div class="s2-fg">
+<div><a href="#inicio" aria-label="Pura, início" style="color: #2B2238"><svg role="img" aria-label="Pura" style="height: 44px; width: auto; display: block" viewBox="-4 -86 391.4 150" fill="currentColor"><path d="M6.0 55.0Q5.4 55.0 5.4 53.8Q5.4 52.6 6.0 52.6Q13.600000000000001 52.6 15.9 50.0Q18.2 47.400000000000006 18.2 38.800000000000004V-54.800000000000004Q18.2 -61.6 16.7 -64.7Q15.200000000000001 -67.8 11.200000000000001 -67.8Q9.4 -67.8 6.800000000000001 -67.1Q4.2 -66.4 1.0 -64.8Q0.2 -64.60000000000001 -0.30000000000000004 -65.7Q-0.8 -66.8 -0.2 -67.0L23.8 -78.60000000000001Q24.400000000000002 -79.0 25.200000000000003 -79.0Q27.8 -79.0 29.8 -74.4Q31.8 -69.8 31.8 -60.800000000000004V38.800000000000004Q31.8 44.400000000000006 33.2 47.400000000000006Q34.6 50.400000000000006 38.7 51.5Q42.800000000000004 52.6 51.0 52.6Q51.6 52.6 51.6 53.8Q51.6 55.0 51.0 55.0Q45.6 55.0 39.0 54.8Q32.4 54.6 25.0 54.6Q19.6 54.6 14.600000000000001 54.8Q9.600000000000001 55.0 6.0 55.0ZM51.6 2.6Q44.0 2.6 38.3 1.0Q32.6 -0.6000000000000001 25.200000000000003 -5.0L29.400000000000002 -16.400000000000002Q34.6 -10.200000000000001 40.7 -6.000000000000001Q46.800000000000004 -1.8 57.0 -1.8Q67.0 -1.8 73.5 -10.700000000000001Q80.0 -19.6 80.0 -36.800000000000004Q80.0 -53.800000000000004 72.4 -62.5Q64.8 -71.2 54.2 -71.2Q45.800000000000004 -71.2 39.5 -66.6Q33.2 -62.0 27.200000000000003 -55.400000000000006L25.400000000000002 -57.2Q35.6 -69.0 45.0 -74.4Q54.400000000000006 -79.80000000000001 64.0 -79.80000000000001Q72.4 -79.80000000000001 79.4 -75.5Q86.4 -71.2 90.7 -63.0Q95.0 -54.800000000000004 95.0 -43.0Q95.0 -30.6 90.9 -21.900000000000002Q86.80000000000001 -13.200000000000001 80.10000000000001 -7.800000000000001Q73.4 -2.4000000000000004 66.0 0.09999999999999987Q58.6 2.6 51.6 2.6ZM147.2 1.8Q137.0 1.8 131.1 -4.7Q125.2 -11.200000000000001 125.2 -22.8V-53.0Q125.2 -60.6 123.9 -64.0Q122.60000000000001 -67.4 119.2 -67.4Q116.60000000000001 -67.4 113.0 -65.60000000000001Q112.2 -65.2 111.7 -66.4Q111.2 -67.60000000000001 112.0 -67.8L135.6 -78.80000000000001Q136.0 -79.0 136.4 -79.0Q137.2 -79.0 138.0 -78.4Q138.8 -77.80000000000001 138.8 -77.0V-30.400000000000002Q138.8 -18.8 142.9 -13.3Q147.0 -7.800000000000001 155.4 -7.800000000000001Q162.60000000000002 -7.800000000000001 169.70000000000002 -12.0Q176.8 -16.2 181.8 -23.0L182.8 -20.8Q174.4 -9.600000000000001 165.7 -3.900000000000001Q157.0 1.8 147.2 1.8ZM191.60000000000002 -77.0V-22.0Q191.60000000000002 -15.200000000000001 193.10000000000002 -12.200000000000001Q194.60000000000002 -9.200000000000001 198.2 -9.200000000000001Q200.0 -9.200000000000001 202.3 -9.900000000000002Q204.60000000000002 -10.600000000000001 208.0 -12.0Q208.8 -12.4 209.3 -11.3Q209.8 -10.200000000000001 209.2 -9.8L184.4 2.0Q184.0 2.2 183.4 2.2Q181.8 2.2 179.9 -2.3000000000000003Q178.0 -6.800000000000001 178.0 -15.200000000000001V-53.0Q178.0 -60.6 176.6 -64.0Q175.2 -67.4 172.0 -67.4Q169.4 -67.4 165.60000000000002 -65.60000000000001Q165.0 -65.2 164.5 -66.4Q164.0 -67.60000000000001 164.8 -67.8L188.4 -78.80000000000001Q188.8 -79.0 189.2 -79.0Q189.8 -79.0 190.70000000000002 -78.4Q191.60000000000002 -77.80000000000001 191.60000000000002 -77.0ZM247.40000000000003 -54.2 246.20000000000002 -56.400000000000006Q253.8 -65.60000000000001 258.8 -70.4Q263.8 -75.2 267.4 -77.1Q271.0 -79.0 274.20000000000005 -79.0Q278.40000000000003 -79.0 282.6 -76.4Q286.8 -73.8 286.8 -69.8Q286.8 -66.8 284.8 -64.7Q282.8 -62.6 279.40000000000003 -62.6Q276.20000000000005 -62.6 274.30000000000007 -64.4Q272.40000000000003 -66.2 270.5 -67.9Q268.6 -69.60000000000001 265.40000000000003 -69.60000000000001Q263.8 -69.60000000000001 261.8 -68.60000000000001Q259.8 -67.60000000000001 256.5 -64.30000000000001Q253.20000000000002 -61.0 247.40000000000003 -54.2ZM226.20000000000002 0.0Q225.60000000000002 0.0 225.60000000000002 -1.2000000000000002Q225.60000000000002 -2.4000000000000004 226.20000000000002 -2.4000000000000004Q233.40000000000003 -2.4000000000000004 235.70000000000005 -5.1000000000000005Q238.00000000000003 -7.800000000000001 238.00000000000003 -16.2V-55.2Q238.00000000000003 -61.6 236.50000000000003 -64.60000000000001Q235.00000000000003 -67.60000000000001 231.40000000000003 -67.60000000000001Q229.40000000000003 -67.60000000000001 226.8 -66.9Q224.20000000000002 -66.2 220.8 -64.8Q220.00000000000003 -64.4 219.60000000000002 -65.5Q219.20000000000002 -66.60000000000001 219.8 -67.0L244.40000000000003 -78.80000000000001Q245.20000000000002 -79.0 245.60000000000002 -79.0Q247.40000000000003 -79.0 249.60000000000002 -74.6Q251.8 -70.2 251.8 -62.0V-16.2Q251.8 -10.600000000000001 253.3 -7.600000000000001Q254.8 -4.6000000000000005 258.9 -3.5000000000000004Q263.0 -2.4000000000000004 270.8 -2.4000000000000004Q271.40000000000003 -2.4000000000000004 271.40000000000003 -1.2000000000000002Q271.40000000000003 0.0 270.8 0.0Q265.6 0.0 259.0 -0.2Q252.40000000000003 -0.4 245.00000000000003 -0.4Q239.60000000000002 -0.4 234.70000000000002 -0.2Q229.8 0.0 226.20000000000002 0.0ZM362.6 1.2000000000000002Q361.80000000000007 1.6 360.80000000000007 1.6Q357.80000000000007 1.6 355.1 -2.9000000000000004Q352.40000000000003 -7.4 352.40000000000003 -15.8V-52.400000000000006Q352.40000000000003 -64.8 349.30000000000007 -70.1Q346.20000000000005 -75.4 340.80000000000007 -75.4Q335.8 -75.4 332.8 -72.7Q329.8 -70.0 328.5 -66.5Q327.20000000000005 -63.0 326.6 -60.0Q326.20000000000005 -56.2 324.30000000000007 -53.6Q322.40000000000003 -51.0 318.00000000000006 -51.0Q314.00000000000006 -51.0 312.20000000000005 -53.0Q310.40000000000003 -55.0 310.40000000000003 -57.400000000000006Q310.40000000000003 -61.6 314.30000000000007 -65.4Q318.20000000000005 -69.2 324.20000000000005 -72.4Q330.20000000000005 -75.60000000000001 336.70000000000005 -77.4Q343.20000000000005 -79.2 348.40000000000003 -79.2Q356.6 -79.2 361.30000000000007 -73.9Q366.00000000000006 -68.60000000000001 366.00000000000006 -58.400000000000006V-21.6Q366.00000000000006 -15.0 367.80000000000007 -11.8Q369.6 -8.6 373.6 -8.6Q377.00000000000006 -8.6 382.40000000000003 -10.8Q383.20000000000005 -11.200000000000001 383.70000000000005 -10.100000000000001Q384.20000000000005 -9.0 383.20000000000005 -8.6ZM325.8 1.4000000000000001Q317.8 1.4000000000000001 313.70000000000005 -2.6Q309.6 -6.6000000000000005 309.6 -12.600000000000001Q309.6 -17.400000000000002 312.20000000000005 -20.700000000000003Q314.8 -24.0 319.70000000000005 -26.6Q324.6 -29.200000000000003 331.6 -31.8L354.40000000000003 -40.2L355.00000000000006 -37.6L336.8 -30.200000000000003Q333.8 -29.0 331.3 -27.4Q328.8 -25.8 327.20000000000005 -23.5Q325.6 -21.200000000000003 325.6 -18.0Q325.6 -13.200000000000001 328.80000000000007 -10.100000000000001Q332.00000000000006 -7.0 336.6 -7.0Q338.40000000000003 -7.0 340.40000000000003 -7.6000000000000005Q342.40000000000003 -8.200000000000001 345.20000000000005 -9.8L357.00000000000006 -17.2L357.40000000000003 -14.4L342.80000000000007 -4.800000000000001Q338.20000000000005 -1.4000000000000001 334.30000000000007 0.0Q330.40000000000003 1.4000000000000001 325.8 1.4000000000000001Z"/></svg></a><p style="margin-top: 20px; max-width: 260px">Consultório médico de dermatologia.</p></div>
+<div><h4>A Pura</h4><a href="#consulta">Como é a consulta</a><a href="#explore">Atendimentos</a><a href="#equipe">Equipe</a></div>
+<div><h4>Onde estamos</h4><p>Rua Gomes Porto, 225, sala 505</p><p>Três Rios, RJ</p><p>[Horário de atendimento]</p></div>
+<div><h4>Contato</h4><a href="https://api.whatsapp.com/send?phone=+5524993954234">WhatsApp</a><p>[Instagram]</p><p>[E-mail]</p></div>
+</div>
+<div class="s2-legal"><span>Diretora técnica: Dra. Priscila Canellas, CRM-RJ [confirmar]. Registro da clínica no CRM-RJ [confirmar].</span><span>2026, Pura.</span></div>
+</div>
+<div class="s2-land" aria-hidden="true"><img src="img/serra-rodape.jpg" alt=""></div>
+</footer>
+</div>
+</div>
+
+<script>document.querySelectorAll('.mnav').forEach(function(d){d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){d.removeAttribute('open');});});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.removeAttribute('open');d.querySelector('summary').focus();}});});</script>
+</body>
+</html>
