@@ -24,6 +24,29 @@ a{color:inherit}a:hover{opacity:.85}
 .grid>div{transform-origin:top;animation:lineIn 1.6s cubic-bezier(.2,.7,.2,1) both}
 @supports (animation-timeline: view()){.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important}}
+/*drawer*/
+.mnav{display:none}
+.mnav summary{list-style:none;cursor:pointer;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(232,223,208,0.5);display:inline-flex;align-items:center;gap:12px;color:#E8DFD0;font-weight:600;font-size:15px;position:relative;z-index:1101;background:#231A16}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav .mclose{display:none}
+.mnav[open] .mopen{display:none}.mnav[open] .mclose{display:inline}
+.mico{position:relative;width:16px;height:12px}.mico::before,.mico::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:currentColor;transition:transform .3s,top .3s}.mico::before{top:1px}.mico::after{top:9px}
+.mnav[open] .mico::before{top:5px;transform:rotate(45deg)}.mnav[open] .mico::after{top:5px;transform:rotate(-45deg)}
+.mnav[open] summary{position:fixed;top:18px;right:20px}
+.mnav .sheet{position:fixed;inset:0;z-index:1100;background:#231A16;color:#E8DFD0;padding:96px 28px 36px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:40px;overflow-y:auto;animation:sheetIn .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes sheetIn{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+.mnav .big{display:block;font-family:'Sofia Sans Condensed', sans-serif; font-weight: 380; letter-spacing: 0.005em;font-size:clamp(28px,8.4vw,56px);line-height:1.05;text-transform:uppercase;text-decoration:none;color:#E8DFD0;padding:16px 0;border-top:1px solid rgba(232,223,208,0.25);animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+.mnav .big:last-child{border-bottom:1px solid rgba(232,223,208,0.25)}
+.mnav .big:nth-child(2){animation-delay:.06s}.mnav .big:nth-child(3){animation-delay:.12s}.mnav .big:nth-child(4){animation-delay:.18s}
+.mnav .big[aria-current]{text-decoration:underline;text-decoration-color:#B88A2E;text-decoration-thickness:2px;text-underline-offset:8px}
+.sheet-foot{display:flex;flex-direction:column;gap:18px;animation:rise .6s cubic-bezier(.2,.7,.2,1) .24s both}
+.sheet-cta{align-self:flex-start;text-decoration:none;background:#E8DFD0;color:#231A16;border-bottom:3px solid #B88A2E;border-radius:10px;padding:16px 24px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;font-weight:600}
+.sheet-foot p{margin:0;font-size:15px;color:#E8DFD0;opacity:.9}
+@media (max-width: 900px){
+.mnav{display:block}
+header nav[aria-label="Principal"],header>a[href*="whatsapp"]{display:none!important}
+header{flex-wrap:nowrap!important}
+}
 /*resp*/
 @media (max-width: 900px){
 header{padding:20px 20px!important}
@@ -74,6 +97,21 @@ div[role="img"][style*="height"]{height:300px!important}
 <a href="editorial.html#onde" style="text-decoration: none">Onde estamos</a>
 </nav>
 <a href="https://api.whatsapp.com/send?phone=+5524993954234" style="text-decoration: none; background: #E8DFD0; color: #231A16; border-radius: 10px; padding: 12px 20px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; font-weight: 600; font-size: 15px">Agendar consulta</a>
+<details class="mnav">
+<summary><span class="mopen">Menu</span><span class="mclose">Fechar</span><span aria-hidden="true" class="mico"></span></summary>
+<div class="sheet">
+<nav aria-label="Menu">
+<a class="big" href="editorial.html#consulta">A consulta</a>
+<a class="big" href="editorial.html#explore">Atendimentos</a>
+<a class="big" href="editorial-quem-atende.html" aria-current="page">Quem atende</a>
+<a class="big" href="editorial.html#onde">Onde estamos</a>
+</nav>
+<div class="sheet-foot">
+<a href="https://api.whatsapp.com/send?phone=+5524993954234" class="sheet-cta">Agendar pelo WhatsApp</a>
+<p>Rua Gomes Porto, 225, sala 505<br>Três Rios, RJ</p>
+</div>
+</div>
+</details>
 </header>
 <div style="position: relative; flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 48px; align-items: end; padding: 48px 36px 56px">
 <div>
@@ -224,5 +262,6 @@ div[role="img"][style*="height"]{height:300px!important}
 
 </div>
 
+<script>document.querySelectorAll('.mnav').forEach(function(d){d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){d.removeAttribute('open');});});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.removeAttribute('open');d.querySelector('summary').focus();}});});</script>
 </body>
 </html>
