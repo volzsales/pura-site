@@ -47,6 +47,7 @@ a{color:inherit}a:hover{opacity:.85}
 header nav[aria-label="Principal"],header>a[href*="whatsapp"]{display:none!important}
 header{flex-wrap:nowrap!important}
 }
+@media (min-width: 901px){.c-grid{grid-template-columns:1fr 1fr!important;grid-template-areas:"a b" "a c"}.c-img1{grid-area:a}.c-text{grid-area:b}.c-img2{grid-area:c}}
 /*resp*/
 @media (max-width: 900px){
 header{padding:20px 20px!important}
@@ -138,8 +139,12 @@ div[role="img"][style*="height"]{height:300px!important}
 </div>
 
 <section id="consulta" style="max-width: 1360px; margin: 0 auto; padding: clamp(56px, 9vw, 96px) 24px">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 32px; align-items: start">
-<div role="img" aria-label="Ilustração: prateleira da sala de preparo com pilhas de toalhas sob luz lateral" style="position: relative; background: #DCCFC0; height: 560px; border-radius: 6px; overflow: hidden">
+<div class="c-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 32px; align-items: start">
+<div class="c-text" style="display: flex; flex-direction: column; gap: 24px">
+<h2 class="reveal" style="margin: 0; font-family: 'Saira', sans-serif; font-stretch: 125%; font-weight: 300; font-size: clamp(40px, 5.28vw, 76px); line-height: 1; text-transform: uppercase; text-align: right">Como é<br>a consulta</h2>
+<p class="reveal" style="margin: 0 0 0 auto; max-width: 460px; text-align: right; font-size: 18px; color: #3B2E28">A médica ouve a sua história, examina a pele inteira e explica o que observou sem termos técnicos desnecessários. A conversa sobre tratamento vem depois, se fizer sentido.</p>
+</div>
+<div class="c-img1" role="img" aria-label="Ilustração: prateleira da sala de preparo com pilhas de toalhas sob luz lateral" style="position: relative; background: #DCCFC0; height: 560px; border-radius: 6px; overflow: hidden">
 <img class="kb" src="img/toalhas.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center">
 <div style="position: absolute; left: 0; right: 0; bottom: 0; background: rgba(241,235,225,0.86); padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; gap: 16px">
 <p style="margin: 0; font-size: 14px; color: #3B2E28">01. Preparo. A equipe retira a maquiagem e faz as fotografias clínicas, avisando antes de cada passo.</p>
@@ -147,17 +152,13 @@ div[role="img"][style*="height"]{height:300px!important}
 </div>
 <p style="position: absolute; top: 18px; left: 22px; margin: 0; font-size: 12px; color: #241A17; background: rgba(241,235,225,0.85); padding: 3px 8px; border-radius: 4px">Imagem ilustrativa da sala de preparo</p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 40px">
-<h2 class="reveal" style="margin: 0; font-family: 'Saira', sans-serif; font-stretch: 125%; font-weight: 300; font-size: clamp(40px, 5.28vw, 76px); line-height: 1; text-transform: uppercase; text-align: right">Como é<br>a consulta</h2>
-<p class="reveal" style="margin: -16px 0 0 auto; max-width: 460px; text-align: right; font-size: 18px; color: #3B2E28">A médica ouve a sua história, examina a pele inteira e explica o que observou sem termos técnicos desnecessários. A conversa sobre tratamento vem depois, se fizer sentido.</p>
-<div role="img" aria-label="Ilustração: mesa da consulta com o papel do plano, a caneta e a lente" style="position: relative; background: #CDBDAB; height: 400px; border-radius: 6px; overflow: hidden">
+<div class="c-img2" role="img" aria-label="Ilustração: mesa da consulta com o papel do plano, a caneta e a lente" style="position: relative; background: #CDBDAB; height: 400px; border-radius: 6px; overflow: hidden">
 <img class="kb" src="img/mesa.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center">
 <div style="position: absolute; left: 0; right: 0; bottom: 0; background: rgba(241,235,225,0.86); padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; gap: 16px">
 <p style="margin: 0; font-size: 14px; color: #3B2E28">02. Exame. Com a lente e as fotografias, a médica mostra o que encontrou na sua pele.</p>
 <span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border: 1px solid #241A17; border-radius: 999px; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#241A17" stroke-width="1.5"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
 </div>
 <p style="position: absolute; top: 18px; left: 22px; margin: 0; font-size: 12px; color: #241A17; background: rgba(241,235,225,0.85); padding: 3px 8px; border-radius: 4px">Imagem ilustrativa da lente e do papel do plano</p>
-</div>
 </div>
 </div>
 <div style="margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px">
