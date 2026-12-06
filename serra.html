@@ -118,10 +118,14 @@ div[role="img"][style*="height"]{height:300px!important}
 .sb-h1 .sb-a{font-size:1.08em}
 .sb-side{padding-top:12px;justify-self:end;max-width:340px}
 .sb-side p{margin:0 0 24px;font-size:16px;color:var(--t)}
-.blob{position:absolute;z-index:1;border-radius:46% 54% 38% 62%/55% 41% 59% 45%;background:radial-gradient(28% 22% at 34% 26%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%),radial-gradient(60% 50% at 72% 72%,rgba(46,31,82,.9),rgba(46,31,82,0) 70%),radial-gradient(45% 45% at 22% 70%,rgba(201,160,74,.45),rgba(201,160,74,0) 70%),linear-gradient(150deg,#ECE5FA 0%,#B7A2EA 34%,#7A5CC6 62%,#3A2A66 88%,#2A1D4A 100%);box-shadow:inset -30px -40px 80px rgba(28,21,40,.45),inset 30px 30px 60px rgba(255,255,255,.5);animation:morph 16s ease-in-out infinite alternate}
-.blob::after{content:"";position:absolute;width:46%;height:46%;right:-8%;bottom:4%;border-radius:58% 42% 52% 48%/42% 58% 42% 58%;background:radial-gradient(30% 26% at 35% 30%,rgba(255,255,255,.9),rgba(255,255,255,0) 70%),linear-gradient(140deg,#E4DAF7 0%,#9C84DE 45%,#4A3480 100%);box-shadow:inset -14px -18px 30px rgba(28,21,40,.4);animation:morph 12s ease-in-out infinite alternate-reverse}
-@keyframes morph{0%{border-radius:46% 54% 38% 62%/55% 41% 59% 45%;transform:rotate(0) translateY(0)}50%{border-radius:58% 42% 52% 48%/42% 58% 42% 58%;transform:rotate(8deg) translateY(-12px)}100%{border-radius:40% 60% 60% 40%/60% 40% 60% 40%;transform:rotate(-6deg) translateY(6px)}}
-.sb-hero .blob{width:min(500px,38vw);aspect-ratio:1;left:40%;top:clamp(380px,34vw,470px)}
+.sb-mist{position:absolute;left:0;right:0;width:100%;pointer-events:none;z-index:1;display:block}
+.sb-hero .sb-mist{bottom:0;height:clamp(220px,30vw,440px)}
+.sb-team .sb-mist{bottom:0;height:clamp(160px,20vw,300px);opacity:.8}
+.sb-dark .sb-mist{top:0;height:clamp(140px,16vw,240px);opacity:.35}
+.sb-mist g{animation:sbdrift 26s ease-in-out infinite alternate}
+.sb-mist g+g{animation-duration:34s;animation-direction:alternate-reverse}
+@keyframes sbdrift{from{transform:translateX(0)}to{transform:translateX(-40px)}}
+.sb-hero,.sb-team{overflow:clip}
 .sb-hfoot{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-top:clamp(160px,22vw,320px)}
 .sb-card{display:flex;gap:16px;align-items:center;padding:10px 20px 10px 10px;border-radius:20px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);max-width:360px}
 .sb-card .ph{position:relative;flex:none;width:88px;height:88px;border-radius:14px;overflow:hidden;background:#3A3148}
@@ -133,7 +137,6 @@ div[role="img"][style*="height"]{height:300px!important}
 .sb-stat strong em{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;letter-spacing:-.01em;color:var(--a)}
 .sb-stat span{font-size:14px;color:var(--m)}
 .sb-dark{position:relative;background:var(--o);color:#E7E2F0;border-radius:40px 40px 0 0;overflow:hidden;padding:clamp(80px,10vw,128px) 0}
-.sb-dark .blob{width:clamp(120px,14vw,200px);aspect-ratio:1;left:clamp(16px,6vw,96px);top:72px}
 .sb-dhead{display:grid;grid-template-columns:minmax(0,.4fr) minmax(0,.6fr);gap:32px;margin-bottom:56px}
 .sb-h2{margin:0;font-weight:500;font-size:clamp(38px,4.6vw,68px);line-height:1.02;letter-spacing:-.03em;color:var(--o)}
 .sb-dark .sb-h2{color:#fff}.sb-dark .sb-a{color:var(--al)}
@@ -162,7 +165,6 @@ div[role="img"][style*="height"]{height:300px!important}
 .sb-r h3{margin:4px 0 8px;font-size:24px;font-weight:600;letter-spacing:-.015em;color:var(--o)}
 .sb-r p{margin:0;font-size:15px;color:var(--t)}
 .sb-team{position:relative;padding:clamp(80px,10vw,128px) 0;overflow:hidden}
-.sb-team .blob{width:min(520px,60vw);aspect-ratio:1;right:-8vw;top:40px;opacity:.9}
 .sb-people{position:relative;z-index:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px;margin-top:48px}
 .sb-p{background:rgba(255,255,255,.75);border:1px solid #fff;border-radius:24px;padding:28px}
 .sb-p .q{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;letter-spacing:-.01em;font-size:40px;line-height:.6;color:var(--a)}
@@ -176,10 +178,10 @@ div[role="img"][style*="height"]{height:300px!important}
 .sb-box h2{margin:0 0 12px;font-size:clamp(30px,3vw,40px);font-weight:500;letter-spacing:-.03em;color:var(--o)}
 .sb-box p{margin:0 0 12px}
 .sb-cap{position:absolute;z-index:2;left:14px;bottom:12px;font-size:12px;color:#fff;background:rgba(28,21,40,.72);padding:3px 10px;border-radius:999px}
-@media (max-width:960px){.sb-nav{display:none}.sb-hgrid,.sb-dhead,.sb-duo{grid-template-columns:1fr}.sb-side{justify-self:start}.sb-hero .blob{width:62vw;left:19vw;top:auto;bottom:150px}.sb-hfoot{margin-top:72vw}.sb-dark .blob{display:none}}
+@media (max-width:960px){.sb-nav{display:none}.sb-hgrid,.sb-dhead,.sb-duo{grid-template-columns:1fr}.sb-side{justify-self:start}.sb-hfoot{margin-top:72vw}}
 @media (min-width:961px){.sb .mnav{display:none!important}}
 @media (max-width:640px){.sb-cards{grid-template-columns:1fr}.sb-head .sb-pill{display:none}.sb-stat{text-align:left}.sb-dark{border-radius:28px 28px 0 0}}
-@media (prefers-reduced-motion: reduce){.blob{animation:none}.sb-c,.sb-r{transition:none}}
+@media (prefers-reduced-motion: reduce){.sb-mist g{animation:none}.sb-c,.sb-r{transition:none}}
 
 </style>
 
@@ -210,7 +212,11 @@ div[role="img"][style*="height"]{height:300px!important}
 </div>
 </div>
 </details></header>
-<div class="blob" aria-hidden="true"></div>
+<svg class="sb-mist" viewBox="0 0 1920 300" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="mbEFECF4" x="-5%" y="-50%" width="110%" height="200%"><feGaussianBlur stdDeviation="14"/></filter><linearGradient id="mfEFECF4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFECF4" stop-opacity="0"/><stop offset=".7" stop-color="#EFECF4" stop-opacity=".85"/><stop offset="1" stop-color="#EFECF4"/></linearGradient></defs>
+<g filter="url(#mbEFECF4)"><path d="M-80 150 C-23 141 160 100 260 96 C360 92 427 132 520 128 C613 124 720 72 820 70 C920 68 1020 116 1120 118 C1220 120 1313 83 1420 84 C1527 85 1663 123 1760 126 C1857 129 1960 108 2000 104 V320 H-80Z" fill="#9C8CC4" fill-opacity=".42"/></g>
+<g filter="url(#mbEFECF4)"><path d="M-80 190 C-10 183 210 152 340 150 C470 148 583 178 700 176 C817 174 927 139 1040 138 C1153 137 1267 169 1380 170 C1493 171 1617 147 1720 146 C1823 145 1953 163 2000 166 V320 H-80Z" fill="#C9BEE6" fill-opacity=".55"/><path d="M-80 236 C3 232 257 213 420 212 C583 211 740 231 900 230 C1060 229 1197 207 1380 206 C1563 205 1897 223 2000 226 V320 H-80Z" fill="#EFECF4"/></g>
+<path d="M-80 150 C-23 141 160 100 260 96 C360 92 427 132 520 128 C613 124 720 72 820 70 C920 68 1020 116 1120 118 C1220 120 1313 83 1420 84 C1527 85 1663 123 1760 126 C1857 129 1960 108 2000 104" fill="none" stroke="#C9A04A" stroke-opacity=".35" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<rect width="1920" height="300" fill="url(#mfEFECF4)"/></svg>
 <div class="sb-w">
 <div class="sb-hgrid">
 <h1 class="sb-h1 rise">A consulta começa <span class="sb-a">pela sua história</span>, sem pressa.</h1>
@@ -223,7 +229,6 @@ div[role="img"][style*="height"]{height:300px!important}
 </div>
 </section>
 <section id="explore" class="sb-dark">
-<div class="blob" aria-hidden="true"></div>
 <div class="sb-w">
 <div class="sb-dhead"><div></div><div><h2 class="sb-h2 reveal">O cuidado <span class="sb-a">na Pura</span></h2><p class="lead">Os atendimentos estão organizados em quatro grupos, com os procedimentos e os equipamentos de cada um. A indicação é feita na consulta.</p></div></div>
 <div class="sb-cards"><article class="sb-c reveal"><span class="sb-num">01</span><h3>Consulta e diagnóstico</h3><p>A primeira consulta e os exames que ajudam no diagnóstico, como o ultrassom da pele.</p><ul aria-label="Atendimentos de consulta e diagnóstico"><li>Consulta dermatológica</li><li>Ultrassom dermatológico</li><li>Tricologia</li></ul><p class="eq">Equipamentos: Ultrassom dermatológico e fotografias clínicas</p></article><article class="sb-c reveal"><span class="sb-num">02</span><h3>Manchas e textura</h3><p>Manchas, marcas de acne e mudanças na textura. O tratamento depende da causa, que é avaliada antes.</p><ul aria-label="Atendimentos de manchas e textura"><li>Manchas, melasma e olheiras</li><li>Cicatrizes, acne e estrias</li><li>Peeling</li><li>Microagulhamento</li></ul><p class="eq">Equipamentos: Laser Fotona [confirmar indicações]</p></article><article class="sb-c reveal"><span class="sb-num">03</span><h3>Linhas e firmeza</h3><p>Linhas de expressão e perda de firmeza. Dá para conversar sobre o assunto sem decidir nada no mesmo dia.</p><ul aria-label="Atendimentos de linhas e firmeza"><li>Rugas e linhas de expressão</li><li>Toxina botulínica</li><li>Bioestimuladores de colágeno</li><li>Flacidez</li></ul><p class="eq">Equipamentos: Laser Fotona e bioestimuladores [confirmar]</p></article><article class="sb-c reveal"><span class="sb-num">04</span><h3>Corpo e outros cuidados</h3><p>Tratamentos para o corpo e alguns procedimentos que não entram nos outros grupos.</p><ul aria-label="Atendimentos de corpo e outros cuidados"><li>Celulite</li><li>Drenagem linfática</li><li>Remoção de tatuagem</li></ul><p class="eq">Equipamentos: [Confirmar equipamentos usados]</p></article></div>
@@ -235,7 +240,11 @@ div[role="img"][style*="height"]{height:300px!important}
 <div class="sb-rail" tabindex="0" role="region" aria-label="Etapas da consulta, role para o lado"><article class="sb-r"><div class="ph" role="img" aria-label="Imagem ilustrativa"><img src="img/toalhas.jpg" alt=""><span class="tag">Tempo</span></div><div class="bd"><small>De consulta prevista</small><h3>60 min</h3><p>Dá tempo de contar a sua história com calma. O retorno tem 30 minutos previstos.</p></div></article><article class="sb-r"><div class="ph" role="img" aria-label="Imagem ilustrativa"><img src="img/mesa.jpg" alt=""><span class="tag">Exame</span></div><div class="bd"><small>Examinada em toda consulta</small><h3>Pele inteira</h3><p>Mesmo que você venha por causa de uma mancha ou de uma pinta, a médica examina a pele toda.</p></div></article><article class="sb-r"><div class="ph" role="img" aria-label="Imagem ilustrativa"><img src="img/laser.jpg" alt=""><span class="tag">Explicação</span></div><div class="bd"><small>Explicada enquanto acontece</small><h3>Cada etapa</h3><p>Você pode perguntar quantas vezes precisar. Esse tempo já está previsto na consulta.</p></div></article><article class="sb-r"><div class="ph" role="img" aria-label="Imagem ilustrativa"><img src="img/recepcao.jpg" alt=""><span class="tag">Decisão</span></div><div class="bd"><small>A decisão sobre o tratamento</small><h3>Com você</h3><p>A médica apresenta as opções, inclusive a de esperar, e explica o que cada uma envolve antes de você decidir.</p></div></article></div>
 </section>
 <section id="equipe" class="sb-team">
-<div class="blob" aria-hidden="true"></div>
+<svg class="sb-mist" viewBox="0 0 1920 300" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="mbEFECF4" x="-5%" y="-50%" width="110%" height="200%"><feGaussianBlur stdDeviation="14"/></filter><linearGradient id="mfEFECF4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFECF4" stop-opacity="0"/><stop offset=".7" stop-color="#EFECF4" stop-opacity=".85"/><stop offset="1" stop-color="#EFECF4"/></linearGradient></defs>
+<g filter="url(#mbEFECF4)"><path d="M-80 150 C-23 141 160 100 260 96 C360 92 427 132 520 128 C613 124 720 72 820 70 C920 68 1020 116 1120 118 C1220 120 1313 83 1420 84 C1527 85 1663 123 1760 126 C1857 129 1960 108 2000 104 V320 H-80Z" fill="#9C8CC4" fill-opacity=".42"/></g>
+<g filter="url(#mbEFECF4)"><path d="M-80 190 C-10 183 210 152 340 150 C470 148 583 178 700 176 C817 174 927 139 1040 138 C1153 137 1267 169 1380 170 C1493 171 1617 147 1720 146 C1823 145 1953 163 2000 166 V320 H-80Z" fill="#C9BEE6" fill-opacity=".55"/><path d="M-80 236 C3 232 257 213 420 212 C583 211 740 231 900 230 C1060 229 1197 207 1380 206 C1563 205 1897 223 2000 226 V320 H-80Z" fill="#EFECF4"/></g>
+<path d="M-80 150 C-23 141 160 100 260 96 C360 92 427 132 520 128 C613 124 720 72 820 70 C920 68 1020 116 1120 118 C1220 120 1313 83 1420 84 C1527 85 1663 123 1760 126 C1857 129 1960 108 2000 104" fill="none" stroke="#C9A04A" stroke-opacity=".35" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<rect width="1920" height="300" fill="url(#mfEFECF4)"/></svg>
 <div class="sb-w" style="position: relative; z-index: 2"><h2 class="sb-h2 reveal">Quem <span class="sb-a">atende</span></h2>
 <div class="sb-people"><div class="sb-p reveal"><div class="q" aria-hidden="true">“</div><b>Dra. Priscila Canellas</b><span>Médica e diretora técnica, CRM-RJ [confirmar]</span></div><div class="sb-p reveal"><div class="q" aria-hidden="true">“</div><b>[Demais profissionais]</b><span>Nome, função e registro, [confirmar]</span></div></div>
 <a class="sb-pill" href="serra-quem-atende.html" style="margin-top: 32px">Conhecer a equipe<i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a></div>
