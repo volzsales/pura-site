@@ -140,6 +140,29 @@ body,.s2{background:var(--p)}
 .s2-pic figcaption span{font-size:14px;color:var(--m);padding-top:6px}
 .s2-pic figcaption b{display:block;font-family:'Newsreader',serif;font-weight:300;letter-spacing:-.015em;line-height:1.04;font-size:26px;font-weight:300;color:var(--i)}
 .s2-cap{position:absolute;left:12px;bottom:10px;font-size:12px;color:#fff;background:rgba(43,34,56,.7);padding:2px 8px}
+.s2-menu{margin-top:clamp(48px,7vw,88px);border-top:1px solid var(--i)}
+.s2-m{border-bottom:1px solid var(--l)}
+.s2-m summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:72px minmax(0,5fr) minmax(0,5fr) 32px;gap:24px;align-items:baseline;padding:32px 0;min-height:44px}
+.s2-m summary::-webkit-details-marker{display:none}
+.s2-m summary:focus-visible{outline:2px solid var(--i);outline-offset:4px}
+.s2-mn{font-size:14px;color:#74561F;letter-spacing:.06em}
+.s2-mt{font-family:'Newsreader',serif;font-weight:300;letter-spacing:-.015em;line-height:1.04;font-size:clamp(30px,3.4vw,48px);color:var(--i);transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.s2-m summary:hover .s2-mt,.s2-m[open] .s2-mt{font-style:italic;transform:translateX(8px)}
+.s2-md{font-size:16px;color:var(--t);max-width:440px}
+.s2-mx{position:relative;width:24px;height:24px;align-self:center}
+.s2-mx::before,.s2-mx::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--i);transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.s2-mx::after{transform:rotate(90deg)}
+.s2-m[open] .s2-mx::after{transform:rotate(0)}
+.s2-mb{display:grid;grid-template-columns:72px minmax(0,4fr) minmax(0,3fr) minmax(0,3fr);gap:24px;padding:0 0 48px}
+.s2-mb::before{content:""}
+.s2-mb .s2-ph{aspect-ratio:4/3}
+.s2-ml{margin:0 0 12px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--m)}
+.s2-mb ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--l)}
+.s2-mb li{padding:12px 0;border-bottom:1px solid var(--l);font-size:17px;color:var(--i)}
+.s2-me{margin:0;font-size:16px;color:var(--t)}
+.s2-m[open] .s2-mb{animation:s2fade .9s cubic-bezier(.16,1,.3,1) both}
+@supports (interpolate-size:allow-keywords){.s2-menu{interpolate-size:allow-keywords}.s2-m::details-content{height:0;overflow:clip;transition:height .8s cubic-bezier(.16,1,.3,1),content-visibility .8s allow-discrete}.s2-m[open]::details-content{height:auto}}
+@media (max-width:960px){.s2-m summary{grid-template-columns:48px minmax(0,1fr) 24px}.s2-md{grid-column:2/3}.s2-mx{grid-column:3;grid-row:1}.s2-mb{grid-template-columns:1fr}.s2-mb::before{display:none}}
 .s2-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(40px,6vw,72px);border-top:1px solid var(--i)}
 .s2-g{padding:32px 32px 36px 0;border-bottom:1px solid var(--l)}
 .s2-g:nth-child(even){padding:32px 0 36px 32px;border-left:1px solid var(--l)}
@@ -287,7 +310,19 @@ body,.s2{background:var(--p)}
 </div></section>
 <section id="explore" class="s2-sec"><div class="s2-w">
 <div class="s2-two" style="align-items: end"><div><p class="s2-eye">02</p><h2 class="s2-h2 s2-d reveal">O cuidado <em class="it">na Pura</em></h2></div><p style="margin: 0; max-width: 560px">Os atendimentos estão organizados em quatro grupos, com os procedimentos e os equipamentos de cada um. A indicação é feita na consulta.</p></div>
-<div class="s2-grid"><article class="s2-g reveal"><h3>Consulta e diagnóstico</h3><p>A primeira consulta e os exames que ajudam no diagnóstico, como o ultrassom da pele.</p><ul aria-label="Atendimentos de consulta e diagnóstico"><li>Consulta dermatológica</li><li>Ultrassom dermatológico</li><li>Tricologia</li></ul><p class="eq">Equipamentos: Ultrassom dermatológico e fotografias clínicas</p></article><article class="s2-g reveal"><h3>Manchas e textura</h3><p>Manchas, marcas de acne e mudanças na textura. O tratamento depende da causa, que é avaliada antes.</p><ul aria-label="Atendimentos de manchas e textura"><li>Manchas, melasma e olheiras</li><li>Cicatrizes, acne e estrias</li><li>Peeling</li><li>Microagulhamento</li></ul><p class="eq">Equipamentos: Laser Fotona [confirmar indicações]</p></article><article class="s2-g reveal"><h3>Linhas e firmeza</h3><p>Linhas de expressão e perda de firmeza. Dá para conversar sobre o assunto sem decidir nada no mesmo dia.</p><ul aria-label="Atendimentos de linhas e firmeza"><li>Rugas e linhas de expressão</li><li>Toxina botulínica</li><li>Bioestimuladores de colágeno</li><li>Flacidez</li></ul><p class="eq">Equipamentos: Laser Fotona e bioestimuladores [confirmar]</p></article><article class="s2-g reveal"><h3>Corpo e outros cuidados</h3><p>Tratamentos para o corpo e alguns procedimentos que não entram nos outros grupos.</p><ul aria-label="Atendimentos de corpo e outros cuidados"><li>Celulite</li><li>Drenagem linfática</li><li>Remoção de tatuagem</li></ul><p class="eq">Equipamentos: [Confirmar equipamentos usados]</p></article></div>
+<div class="s2-menu"><details class="s2-m" open><summary><span class="s2-mn">01</span><span class="s2-mt">Consulta e diagnóstico</span><span class="s2-md">A primeira consulta e os exames que ajudam no diagnóstico, como o ultrassom da pele.</span><span class="s2-mx" aria-hidden="true"></span></summary>
+<div class="s2-mb"><div class="s2-ph" role="img" aria-label="Imagem ilustrativa"><img src="img/mesa.jpg" alt=""><span class="s2-cap">Imagem ilustrativa</span></div>
+<div><p class="s2-ml">Atendimentos</p><ul aria-label="Atendimentos de consulta e diagnóstico"><li>Consulta dermatológica</li><li>Ultrassom dermatológico</li><li>Tricologia</li></ul></div>
+<div><p class="s2-ml">Equipamentos</p><p class="s2-me">Ultrassom dermatológico e fotografias clínicas</p><p class="s2-ml" style="margin-top: 32px">Indicação</p><p class="s2-me">Definida na consulta, depois do exame da pele.</p></div></div></details><details class="s2-m"><summary><span class="s2-mn">02</span><span class="s2-mt">Manchas e textura</span><span class="s2-md">Manchas, marcas de acne e mudanças na textura. O tratamento depende da causa, que é avaliada antes.</span><span class="s2-mx" aria-hidden="true"></span></summary>
+<div class="s2-mb"><div class="s2-ph" role="img" aria-label="Imagem ilustrativa"><img src="img/toalhas.jpg" alt=""><span class="s2-cap">Imagem ilustrativa</span></div>
+<div><p class="s2-ml">Atendimentos</p><ul aria-label="Atendimentos de manchas e textura"><li>Manchas, melasma e olheiras</li><li>Cicatrizes, acne e estrias</li><li>Peeling</li><li>Microagulhamento</li></ul></div>
+<div><p class="s2-ml">Equipamentos</p><p class="s2-me">Laser Fotona [confirmar indicações]</p><p class="s2-ml" style="margin-top: 32px">Indicação</p><p class="s2-me">Definida na consulta, depois do exame da pele.</p></div></div></details><details class="s2-m"><summary><span class="s2-mn">03</span><span class="s2-mt">Linhas e firmeza</span><span class="s2-md">Linhas de expressão e perda de firmeza. Dá para conversar sobre o assunto sem decidir nada no mesmo dia.</span><span class="s2-mx" aria-hidden="true"></span></summary>
+<div class="s2-mb"><div class="s2-ph" role="img" aria-label="Imagem ilustrativa"><img src="img/laser.jpg" alt=""><span class="s2-cap">Imagem ilustrativa</span></div>
+<div><p class="s2-ml">Atendimentos</p><ul aria-label="Atendimentos de linhas e firmeza"><li>Rugas e linhas de expressão</li><li>Toxina botulínica</li><li>Bioestimuladores de colágeno</li><li>Flacidez</li></ul></div>
+<div><p class="s2-ml">Equipamentos</p><p class="s2-me">Laser Fotona e bioestimuladores [confirmar]</p><p class="s2-ml" style="margin-top: 32px">Indicação</p><p class="s2-me">Definida na consulta, depois do exame da pele.</p></div></div></details><details class="s2-m"><summary><span class="s2-mn">04</span><span class="s2-mt">Corpo e outros cuidados</span><span class="s2-md">Tratamentos para o corpo e alguns procedimentos que não entram nos outros grupos.</span><span class="s2-mx" aria-hidden="true"></span></summary>
+<div class="s2-mb"><div class="s2-ph" role="img" aria-label="Imagem ilustrativa"><img src="img/corredor.jpg" alt=""><span class="s2-cap">Imagem ilustrativa</span></div>
+<div><p class="s2-ml">Atendimentos</p><ul aria-label="Atendimentos de corpo e outros cuidados"><li>Celulite</li><li>Drenagem linfática</li><li>Remoção de tatuagem</li></ul></div>
+<div><p class="s2-ml">Equipamentos</p><p class="s2-me">[Confirmar equipamentos usados]</p><p class="s2-ml" style="margin-top: 32px">Indicação</p><p class="s2-me">Definida na consulta, depois do exame da pele.</p></div></div></details></div>
 </div></section>
 <section id="equipe" class="s2-sec"><div class="s2-w s2-two">
 <div><p class="s2-eye">03</p><h2 class="s2-h2 s2-d reveal">Quem <em class="it">atende</em></h2></div>
