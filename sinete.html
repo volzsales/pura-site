@@ -60,11 +60,18 @@ header nav[aria-label="Principal"]{gap:18px!important}
 [style*="height: 724px"],[style*="height: 740px"]{height:auto!important;min-height:0!important}
 div[role="img"][style*="height: 724px"]{height:380px!important}
 div[role="img"][style*="height: 560px"],div[role="img"][style*="height: 400px"]{height:380px!important}
-[style*="height: 224px"]{height:auto!important;padding-bottom:20px!important}
+[style*="height: 224px"]{height:auto!important;min-height:248px;padding-bottom:20px!important}
 [style*="min-height: 760px"]{min-height:0!important}
 [style*="min-height: 620px"]{min-height:0!important}
 }
 @media (max-width: 600px){
+#explore [style*="border-radius: 16px; padding"][style*="height: 724px"]{min-height:752px!important}
+[style*="height: 224px"]{min-height:368px!important}
+#explore .rise span[style*="border-radius: 999px"]{padding:6px 12px!important;font-size:14px!important}
+#explore [style*="border-radius: 16px; padding: 8px 28px"]{padding:4px 20px!important;min-width:0}
+#explore button[aria-expanded]>span:nth-child(2){font-size:22px!important;overflow-wrap:anywhere}
+#explore button[aria-expanded]>span:last-child{width:36px!important;height:36px!important}
+#explore div>*{min-width:0}
 button[aria-expanded]>span:nth-child(3){display:none}
 button[aria-expanded]{gap:14px!important}
 [style*="padding: 0 0 0 44px"]{padding-left:0!important}
