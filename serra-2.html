@@ -109,7 +109,7 @@ body,.s2{background:var(--p)}
 .s2 .mnav summary{background:transparent;color:var(--i);border-color:rgba(43,34,56,.4)}
 .s2 .mnav[open] summary{background:var(--i);color:var(--p)}
 .s2 .mnav .sheet{background:var(--i)}
-.s2-wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(90px,11vw,200px);z-index:2;pointer-events:none;display:block}
+.s2-wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(120px,14vw,240px);z-index:2;pointer-events:none;display:block}
 #consulta{border-top:0}
 .s2-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(760px,86vh);max-width:1440px;margin:0 auto}
 .s2-hl{display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:clamp(40px,8vw,120px) clamp(20px,4vw,56px) clamp(110px,12vw,210px);position:relative;z-index:3}
@@ -206,12 +206,10 @@ body,.s2{background:var(--p)}
 </div>
 <div class="s2-hr" role="img" aria-label="Montanhas da serra com névoa ao amanhecer"><img src="img/serra2-hero.jpg" alt=""></div>
 <svg class="s2-wave" viewBox="0 0 1920 220" preserveAspectRatio="none" aria-hidden="true">
-<defs><linearGradient id="w1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E527D" stop-opacity=".55"/><stop offset="1" stop-color="#5E527D" stop-opacity=".15"/></linearGradient>
-<linearGradient id="w2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9B92B4" stop-opacity=".7"/><stop offset="1" stop-color="#C9C2D3" stop-opacity=".6"/></linearGradient></defs>
-<path d="M0 104 C50 99 207 73 300 72 C393 71 467 102 560 96 C653 90 770 37 860 34 C950 31 1013 72 1100 76 C1187 80 1290 54 1380 56 C1470 58 1550 89 1640 90 C1730 91 1873 68 1920 64 V200 H0Z" fill="url(#w1)"/>
-<path d="M0 104 C50 99 207 73 300 72 C393 71 467 102 560 96 C653 90 770 37 860 34 C950 31 1013 72 1100 76 C1187 80 1290 54 1380 56 C1470 58 1550 89 1640 90 C1730 91 1873 68 1920 64" fill="none" stroke="#B88A2E" stroke-opacity=".6" stroke-width="1" vector-effect="non-scaling-stroke"/>
-<path d="M0 140 C57 135 223 113 340 112 C457 111 590 138 700 136 C810 134 895 101 1000 100 C1105 99 1230 131 1330 132 C1430 133 1502 108 1600 108 C1698 108 1867 126 1920 130 V200 H0Z" fill="url(#w2)"/>
-<path d="M0 186 C70 182 283 165 420 164 C557 163 683 182 820 182 C957 182 1110 162 1240 162 C1370 162 1487 179 1600 180 C1713 181 1867 172 1920 170 V220 H0Z" fill="#E6E1DB"/>
+<defs><filter id="wb" x="-5%" y="-40%" width="110%" height="180%"><feGaussianBlur stdDeviation="10"/></filter>
+<linearGradient id="w3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6E1DB" stop-opacity="0"/><stop offset=".55" stop-color="#E6E1DB" stop-opacity=".9"/><stop offset="1" stop-color="#E6E1DB"/></linearGradient></defs>
+<g filter="url(#wb)"><path d="M0 120 C60 117 233 101 360 100 C487 99 640 118 760 116 C880 114 970 89 1080 88 C1190 87 1280 109 1420 110 C1560 111 1837 98 1920 96 V240 H0Z" fill="#7E739B" fill-opacity=".16"/><path d="M0 150 C70 147 277 134 420 134 C563 134 720 149 860 148 C1000 147 1130 130 1260 130 C1390 130 1530 145 1640 146 C1750 147 1873 139 1920 138 V240 H0Z" fill="#B4ACC4" fill-opacity=".22"/><path d="M0 182 C83 180 337 170 500 170 C663 170 820 180 980 180 C1140 180 1303 169 1460 168 C1617 167 1843 175 1920 176 V240 H0Z" fill="#E6E1DB"/></g>
+<rect y="0" width="1920" height="220" fill="url(#w3)"/>
 </svg>
 </section>
 <section id="consulta" class="s2-sec"><div class="s2-w">
