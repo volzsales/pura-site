@@ -109,8 +109,10 @@ body,.s2{background:var(--p)}
 .s2 .mnav summary{background:transparent;color:var(--i);border-color:rgba(43,34,56,.4)}
 .s2 .mnav[open] summary{background:var(--i);color:var(--p)}
 .s2 .mnav .sheet{background:var(--i)}
-.s2-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(760px,86vh);max-width:1440px;margin:0 auto}
-.s2-hl{display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:clamp(40px,8vw,120px) clamp(20px,4vw,56px) 48px}
+.s2-wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(90px,11vw,200px);z-index:2;pointer-events:none;display:block}
+#consulta{border-top:0}
+.s2-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(760px,86vh);max-width:1440px;margin:0 auto}
+.s2-hl{display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:clamp(40px,8vw,120px) clamp(20px,4vw,56px) clamp(110px,12vw,210px);position:relative;z-index:3}
 .s2-h1{margin:0;font-size:clamp(52px,6.4vw,96px)}
 .s2-lead{margin:40px 0 0;max-width:440px;font-size:19px;color:var(--t)}
 .s2-btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;margin-top:36px;background:var(--b);color:#F2EEF5;text-decoration:none;font-size:16px;transition:background .3s}
@@ -203,6 +205,14 @@ body,.s2{background:var(--p)}
 <p class="s2-loc rise d3">Três Rios, RJ<br>Em breve, também em Itaipava</p>
 </div>
 <div class="s2-hr" role="img" aria-label="Montanhas da serra com névoa ao amanhecer"><img src="img/serra2-hero.jpg" alt=""></div>
+<svg class="s2-wave" viewBox="0 0 1920 220" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="w1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E527D" stop-opacity=".55"/><stop offset="1" stop-color="#5E527D" stop-opacity=".15"/></linearGradient>
+<linearGradient id="w2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9B92B4" stop-opacity=".7"/><stop offset="1" stop-color="#C9C2D3" stop-opacity=".6"/></linearGradient></defs>
+<path d="M0 104 C50 99 207 73 300 72 C393 71 467 102 560 96 C653 90 770 37 860 34 C950 31 1013 72 1100 76 C1187 80 1290 54 1380 56 C1470 58 1550 89 1640 90 C1730 91 1873 68 1920 64 V200 H0Z" fill="url(#w1)"/>
+<path d="M0 104 C50 99 207 73 300 72 C393 71 467 102 560 96 C653 90 770 37 860 34 C950 31 1013 72 1100 76 C1187 80 1290 54 1380 56 C1470 58 1550 89 1640 90 C1730 91 1873 68 1920 64" fill="none" stroke="#B88A2E" stroke-opacity=".6" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M0 140 C57 135 223 113 340 112 C457 111 590 138 700 136 C810 134 895 101 1000 100 C1105 99 1230 131 1330 132 C1430 133 1502 108 1600 108 C1698 108 1867 126 1920 130 V200 H0Z" fill="url(#w2)"/>
+<path d="M0 186 C70 182 283 165 420 164 C557 163 683 182 820 182 C957 182 1110 162 1240 162 C1370 162 1487 179 1600 180 C1713 181 1867 172 1920 170 V220 H0Z" fill="#E6E1DB"/>
+</svg>
 </section>
 <section id="consulta" class="s2-sec"><div class="s2-w">
 <div class="s2-two"><div><p class="s2-eye">A consulta</p><h2 class="s2-h2 s2-d reveal">Como é a consulta</h2><p>A médica ouve a sua história, examina a pele inteira e explica o que observou sem termos técnicos desnecessários. A conversa sobre tratamento vem depois, se fizer sentido.</p></div>
