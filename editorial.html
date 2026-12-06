@@ -82,20 +82,85 @@ div[role="img"][style*="height"]{height:300px!important}
 .floaty[style*="height: 380px"]{height:260px!important}
 }
 </style>
+<style>
 
-<style>[hidden]{display:none !important} html{scroll-behavior:smooth} @media (max-width:600px){nav[aria-label="Versões da página"]{justify-content:flex-start!important;font-size:13px!important} nav[aria-label="Versões da página"]>span{display:none}}</style>
+:root{--d:#231A16;--o:#E8DFD0;--lm:#D9CDBB;--m:#69584B;--k:#F0E9DD;--b:#D3C6B3;--ln:#BBAA94;--y:#B88A2E;--t:#3B2E28}
+.ed-w{max-width:1280px;margin:0 auto;padding:0 clamp(20px,3vw,36px)}
+.ed-d{font-family:'Sofia Sans Condensed',sans-serif;font-weight:380;text-transform:uppercase;line-height:.9;letter-spacing:-.005em}
+.ed-cover{background:var(--d);color:var(--o);padding-bottom:clamp(40px,6vw,72px)}
+.ed-cover header{max-width:1280px;margin:0 auto}
+.ed-mast{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(232,223,208,.28);border-bottom:1px solid rgba(232,223,208,.28);padding:12px 0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ln)}
+.ed-hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end;padding:clamp(40px,6vw,80px) 0 clamp(32px,5vw,56px)}
+.ed-h1{margin:0;font-size:clamp(52px,9vw,148px);color:var(--o)}
+.ed-side{border-left:1px solid rgba(232,223,208,.28);padding-left:clamp(20px,3vw,36px)}
+.ed-side p{margin:0;font-size:18px;line-height:1.6;color:var(--lm)}
+.ed-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ed-btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid currentColor;color:inherit}
+.ed-btn.solid{background:var(--o);color:var(--d);border-color:var(--o)}
+.ed-btn.ink{background:var(--d);color:var(--o);border-color:var(--d)}
+.ed-img{position:relative;overflow:hidden;background:#4a3d35}
+.ed-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ed-notch{clip-path:polygon(0 0,calc(100% - 56px) 0,calc(100% - 56px) 56px,100% 56px,100% 100%,0 100%)}
+.ed-cover .ed-img{aspect-ratio:12/5}
+.ed-fig{margin:0}
+.ed-fig figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:10px;font-size:13px;color:var(--ln)}
+.ed-sec{padding:clamp(64px,9vw,120px) 0}
+.ed-kick{display:flex;align-items:center;gap:14px;margin:0 0 20px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--m)}
+.ed-kick::before{content:"";width:28px;height:1px;background:var(--y)}
+.ed-h2{margin:0;font-size:clamp(44px,6.4vw,104px);color:var(--d)}
+.ed-art{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:clamp(28px,4vw,48px);align-items:start}
+.ed-art p{margin:0 0 16px;font-size:18px;line-height:1.65;color:var(--t)}
+.ed-art .ed-first::first-letter{font-family:'Sofia Sans Condensed',sans-serif;font-weight:380;text-transform:uppercase;line-height:.9;letter-spacing:-.005em;float:left;font-size:88px;line-height:.8;padding:6px 10px 0 0;color:var(--d)}
+.ed-quote{margin:0;padding:24px 0;border-top:2px solid var(--d);border-bottom:1px solid var(--b)}
+.ed-quote p{margin:0;font-family:'Sofia Sans Condensed',sans-serif;font-weight:380;text-transform:uppercase;line-height:.9;letter-spacing:-.005em;font-size:clamp(30px,3.4vw,48px);line-height:1;color:var(--d)}
+.ed-quote cite{display:block;margin-top:14px;font-style:normal;font-size:14px;color:var(--m)}
+.ed-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(40px,6vw,72px);border-top:1px solid var(--d)}
+.ed-fact{padding:22px 22px 8px 0;border-right:1px solid var(--b)}
+.ed-fact+.ed-fact{padding-left:22px}.ed-fact:last-child{border-right:0}
+.ed-fact dt{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--m)}
+.ed-fact strong{display:block;margin:10px 0 10px;font-family:'Sofia Sans Condensed',sans-serif;font-weight:380;text-transform:uppercase;line-height:.9;letter-spacing:-.005em;font-size:clamp(34px,3.6vw,52px);color:var(--d)}
+.ed-fact dd{margin:0;font-size:15px;line-height:1.55;color:var(--t)}
+.ed-pics{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;margin-top:clamp(40px,6vw,72px);align-items:start}
+.ed-pics .ed-img{aspect-ratio:4/3}
+.ed-pics figure:last-child{margin-top:clamp(0px,8vw,120px)}
+.ed-pics figcaption{color:var(--m)}
+.ed-pics figcaption b{color:var(--d)}
+.ed-cap{position:absolute;left:14px;bottom:12px;font-size:12px;color:var(--o);background:rgba(35,26,22,.66);padding:3px 8px}
+.ed-toc{margin-top:clamp(32px,5vw,56px);border-top:2px solid var(--d)}
+.ed-row{display:grid;grid-template-columns:120px minmax(0,1.1fr) minmax(0,1.3fr);gap:clamp(16px,3vw,40px);padding:28px 0;border-bottom:1px solid var(--b)}
+.ed-num{font-family:'Sofia Sans Condensed',sans-serif;font-weight:380;text-transform:uppercase;line-height:.9;letter-spacing:-.005em;font-size:72px;color:var(--ln);line-height:.8}
+.ed-row h3{margin:0 0 10px;font-family:'Sofia Sans Condensed',sans-serif;font-weight:380;text-transform:uppercase;line-height:.9;letter-spacing:-.005em;font-size:clamp(30px,3vw,44px);color:var(--d)}
+.ed-row p{margin:0;font-size:16px;line-height:1.6;color:var(--t)}
+.ed-items{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.ed-items li{font-size:15px;padding:6px 12px;border:1px solid var(--b);background:var(--k)}
+.ed-eq{margin-top:14px!important;font-size:14px!important;color:var(--m)!important}
+.ed-credits{background:var(--d);color:var(--o)}
+.ed-credits .ed-h2{color:var(--o)}.ed-credits .ed-kick{color:var(--ln)}
+.ed-cred{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px;padding:22px 0;border-bottom:1px solid rgba(232,223,208,.24);align-items:baseline}
+.ed-cred:first-of-type{border-top:1px solid rgba(232,223,208,.5);margin-top:40px}
+.ed-cred b{font-family:'Sofia Sans Condensed',sans-serif;font-weight:380;text-transform:uppercase;line-height:.9;letter-spacing:-.005em;font-size:clamp(28px,3vw,40px);font-weight:380}
+.ed-cred span{color:var(--lm);font-size:16px}
+.ed-more{display:inline-flex;min-height:44px;align-items:center;margin-top:28px;color:var(--o);font-weight:600;text-decoration:none;border-bottom:1px solid var(--y)}
+.ed-casa{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:end}
+.ed-casa .ed-img{aspect-ratio:16/10}
+.ed-casa p{margin:0 0 16px;font-size:18px;line-height:1.65;color:var(--t)}
+.ed-onde{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);border-top:2px solid var(--d);padding-top:32px}
+.ed-onde .ed-img{aspect-ratio:16/10}
+.ed-addr{margin:18px 0 6px;font-size:clamp(22px,2.2vw,28px);line-height:1.35;color:var(--d)}
+.ed-play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border:2px solid var(--o);border-radius:999px;display:flex;align-items:center;justify-content:center}
+@media (max-width:900px){.ed-hero,.ed-art,.ed-casa,.ed-onde{grid-template-columns:1fr}.ed-side{border-left:0;padding-left:0}.ed-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.ed-fact:nth-child(2){border-right:0}.ed-fact:nth-child(3){padding-left:0}.ed-row{grid-template-columns:72px minmax(0,1fr)}.ed-row>div:last-child{grid-column:2}.ed-num{font-size:52px}}
+@media (max-width:600px){.ed-cover .ed-img{aspect-ratio:4/3}.ed-facts{grid-template-columns:1fr}.ed-fact,.ed-fact+.ed-fact{padding:20px 0;border-right:0;border-bottom:1px solid var(--b)}.ed-pics{grid-template-columns:1fr}.ed-pics figure:last-child{margin-top:0}.ed-row{grid-template-columns:1fr}.ed-row>div:last-child{grid-column:auto}.ed-cred{grid-template-columns:1fr}.ed-notch{clip-path:polygon(0 0,calc(100% - 32px) 0,calc(100% - 32px) 32px,100% 32px,100% 100%,0 100%)}}
+
+</style>
+
+<style>html{scroll-behavior:smooth} @media (max-width:600px){nav[aria-label="Versões da página"]{justify-content:flex-start!important;font-size:13px!important} nav[aria-label="Versões da página"]>span{display:none}}</style>
 </head>
 <body>
 <nav aria-label="Versões da página" style="position: sticky; top: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 12px; background: rgba(26,20,18,0.9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.14); font-family: system-ui, sans-serif; font-size: 14px; color: #FFFFFF; overflow-x: auto; white-space: nowrap">
 <span style="opacity: 0.85; margin-right: 6px">Escolha a versão</span><a href="laboratorio.html" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; min-height: 36px; display: inline-flex; align-items: center; color: #FFFFFF">Laboratório</a><a href="sinete.html" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; min-height: 36px; display: inline-flex; align-items: center; color: #FFFFFF">Sinete</a><a href="editorial.html" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; min-height: 36px; display: inline-flex; align-items: center; background: #FFFFFF; color: #1A1412; font-weight: 600" aria-current="page">Editorial</a><a href="serra.html" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; min-height: 36px; display: inline-flex; align-items: center; color: #FFFFFF">Serra</a></nav>
 
 <div style="background: #E8DFD0; color: #231A16; font-family: 'Archivo', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
-
-<div style="padding: 24px 24px 0">
-<section id="inicio" style="position: relative; max-width: 1360px; margin: 0 auto; background: #231A16; color: #E8DFD0; border-radius: 28px; overflow: hidden; min-height: 760px; display: flex; flex-direction: column">
-<div class="grid" aria-hidden="true" style="position: absolute; inset: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); pointer-events: none">
-<div style="border-right: 1px solid rgba(232,223,208,0.12)"></div><div style="border-right: 1px solid rgba(232,223,208,0.12)"></div><div style="border-right: 1px solid rgba(232,223,208,0.12)"></div><div style="border-right: 1px solid rgba(232,223,208,0.12)"></div><div style="border-right: 1px solid rgba(232,223,208,0.12)"></div><div></div>
-</div>
+<section id="inicio" class="ed-cover">
 <header style="position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 28px 36px">
 <a href="#inicio" aria-label="Pura, início" style="text-decoration: none; color: #E8DFD0; display: flex; align-items: center; min-height: 44px"><svg role="img" aria-label="Pura" viewBox="0 0 1617.03 665.48" style="height: 30px; width: auto; display: block" fill="currentColor"><path d="M925.22 655Q925.436 653.443 925.436 651.548V321.769H1013.188L1125.57 655H1191.991Q1191.698 652.509 1190.396 649.149L1074.746 309.956V308.898Q1118.126 291.721 1142.741 247.331Q1167.356 202.94 1167.356 137.503Q1167.356 62.606 1125.777 27.727Q1103.026 8.642 1067.289 0H865.678V651.548Q865.678 653.443 865.893 655ZM59.543 655Q59.758 653.443 59.758 651.548V355.935H118.889Q204.749 355.935 247.499 301.945Q290.249 247.955 290.249 156.822Q290.249 70.897 247.094 31.872Q222.415 9.555 183.268 0H0V651.548Q0 653.443 0.216 655ZM1295.232 655Q1295.38 654.433 1295.506 653.82L1334.311 462.253H1513.688L1552.819 653.82Q1553.063 654.432 1553.313 655H1617.013Q1617.099 652.939 1616.717 650.285L1465.441 0H1383.879L1234.128 650.285Q1233.564 652.94 1233.509 655ZM549.138 665.48Q631.487 665.48 673.652 597.608Q715.817 529.736 715.817 403.344V0H656.059V403.344Q656.059 496.026 629.689 542.987Q603.318 589.947 549.138 589.947Q495.047 589.947 468.227 542.987Q441.406 496.026 441.406 403.344V0H381.648V402.316Q381.648 531.942 423.408 598.711Q465.168 665.48 549.138 665.48ZM59.758 290.581V39.988H117.539Q174.96 39.988 202.725 67.232Q230.491 94.476 230.491 159.213Q230.491 223.221 203.67 256.901Q176.85 290.581 115.649 290.581ZM925.436 261.302V40.7H998.517Q1055.218 40.7 1081.408 62.948Q1107.598 85.197 1107.598 141.401Q1107.598 199.858 1081.723 230.58Q1055.848 261.302 997.887 261.302ZM1348.941 390.032 1396.307 156.201Q1403.507 127.79 1409.897 101.325Q1416.287 74.859 1422.587 48.63H1424.297Q1430.687 74.859 1437.392 101.624Q1444.097 128.388 1451.297 156.82L1498.935 390.032Z"/></svg></a>
 <nav aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 32px; font-size: 15px">
@@ -121,260 +186,58 @@ div[role="img"][style*="height"]{height:300px!important}
 </div>
 </details>
 </header>
-<div style="position: relative; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 40px 36px 0; text-align: center">
-<div class="pill" style="position: absolute; top: 16px; left: 12%; border: 1px solid rgba(232,223,208,0.4); background: rgba(232,223,208,0.12); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #FFFFFF; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 500">Tempo para ouvir você</div>
-<div class="pill pill2" style="position: absolute; top: 36px; right: 12%; border: 1px solid rgba(232,223,208,0.4); background: rgba(232,223,208,0.12); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #FFFFFF; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 500">Consulta com uma hora prevista</div>
-<div class="pill pill3" style="position: absolute; top: 280px; left: 16%; border: 1px solid rgba(232,223,208,0.4); background: rgba(232,223,208,0.12); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #FFFFFF; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 500">Cada etapa explicada</div>
-<p class="rise" style="margin: 0 0 28px; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #D9CDBB"><span aria-hidden="true" style="display: inline-block; width: 28px; height: 2px; background: #B88A2E; vertical-align: middle; margin-right: 12px"></span>Atenção com critério</p>
-<h1 class="rise d1" style="margin: 0; font-family: 'Sofia Sans Condensed', sans-serif; font-weight: 380; letter-spacing: 0.005em; font-size: clamp(46px, 7.2vw, 104px); line-height: 0.98; letter-spacing: -0.01em; text-transform: uppercase">A consulta começa<br>pela sua história.</h1>
-<p class="rise d2" style="margin: 28px 0 0; max-width: 560px; font-size: 19px; color: #D9CDBB">Na Pura, a médica primeiro ouve o que levou você a marcar a consulta e o que já tentou antes. Só depois examina a pele e conversa sobre os caminhos possíveis.</p>
-<a class="rise d3" href="https://api.whatsapp.com/send?phone=+5524993954234" style="margin-top: 32px; text-decoration: none; background: #E8DFD0; color: #231A16; border-bottom: 3px solid #B88A2E; border-radius: 10px; padding: 16px 28px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; font-weight: 600">Agendar pelo WhatsApp</a>
-<div class="floaty" role="img" aria-label="Imagem ilustrativa: bancada da sala de preparo com toalhas dobradas e a faixa" style="position: relative; overflow: hidden; margin: 48px 0 56px; width: min(820px, 100%); aspect-ratio: 3 / 1; height: auto; background: #2F241F; border-radius: 4px; clip-path: polygon(0 0, calc(100% - 56px) 0, calc(100% - 56px) 56px, 100% 56px, 100% 100%, 0 100%); display: flex; align-items: flex-end; justify-content: flex-end; padding: 14px 18px; box-sizing: border-box">
-<img src="img/faixa.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%">
-<p style="position: relative; margin: 0; font-size: 12px; color: #E8DFD0; background: rgba(35,26,22,0.55); padding: 3px 8px; border-radius: 4px">Imagem ilustrativa, não é foto da clínica</p>
+<div class="ed-w">
+<div class="ed-mast rise"><span>Atenção com critério</span><span>Dermatologia em Três Rios</span></div>
+<div class="ed-hero">
+<h1 class="ed-h1 ed-d rise d1">A consulta começa<br>pela sua história.</h1>
+<div class="ed-side rise d2"><p>Na Pura, a médica primeiro ouve o que levou você a marcar a consulta e o que já tentou antes. Só depois examina a pele e conversa sobre os caminhos possíveis.</p>
+<div class="ed-ctas"><a class="ed-btn solid" href="https://api.whatsapp.com/send?phone=+5524993954234">Agendar pelo WhatsApp</a><a class="ed-btn" href="#consulta">Ver como é a consulta</a></div></div>
 </div>
-</div>
-</section>
-</div>
-
-<div style="max-width: 1360px; margin: 0 auto; padding: 28px 24px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; border-bottom: 1px solid #BBAA94">
-<p style="margin: 0; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #69584B">Pura em Três Rios</p>
-<a href="#consulta" aria-label="Ir para como é a consulta" style="width: 52px; height: 52px; border: 1px solid #231A16; border-radius: 999px; display: flex; align-items: center; justify-content: center">
-<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#231A16" stroke-width="1.5"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
-</a>
-<p style="margin: 0; font-size: 13px; text-align: right; color: #69584B">Se você tem uma dúvida antiga sobre a sua pele, pode trazê-la para a consulta.</p>
-</div>
-
-<section id="consulta" style="max-width: 1360px; margin: 0 auto; padding: clamp(56px, 9vw, 96px) 24px">
-<div class="c-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 32px; align-items: start">
-<div class="c-text" style="display: flex; flex-direction: column; gap: 24px">
-<h2 class="reveal" style="margin: 0; font-family: 'Sofia Sans Condensed', sans-serif; font-weight: 380; letter-spacing: 0.005em; font-size: clamp(46px, 6.67vw, 96px); line-height: 1; text-transform: uppercase; text-align: right">Como é<br>a consulta</h2>
-<p class="reveal" style="margin: 0 0 0 auto; max-width: 460px; text-align: right; font-size: 18px; color: #3B2E28">A médica ouve a sua história, examina a pele inteira e explica o que observou sem termos técnicos desnecessários. A conversa sobre tratamento vem depois, se fizer sentido.</p>
-</div>
-<div class="c-img1" role="img" aria-label="Imagem ilustrativa da prateleira da sala de preparo" style="clip-path: polygon(0 0, calc(100% - 56px) 0, calc(100% - 56px) 56px, 100% 56px, 100% 100%, 0 100%); position: relative; background: #DCCFC0; height: 560px; border-radius: 6px; overflow: hidden">
-<img class="kb" src="img/toalhas.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center">
-<div style="position: absolute; left: 0; right: 0; bottom: 0; background: rgba(232,223,208,0.86); padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; gap: 16px">
-<p style="margin: 0; font-size: 14px; color: #3B2E28">01. Preparo. A equipe retira a maquiagem e faz as fotografias clínicas, avisando antes de cada passo.</p>
-<span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border: 1px solid #231A16; border-radius: 999px; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#231A16" stroke-width="1.5"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
-</div>
-<p style="position: absolute; top: 18px; left: 22px; margin: 0; font-size: 12px; color: #231A16; background: rgba(232,223,208,0.85); padding: 3px 8px; border-radius: 4px">Imagem ilustrativa da sala de preparo</p>
-</div>
-<div class="c-img2" role="img" aria-label="Imagem ilustrativa da mesa da consulta" style="clip-path: polygon(0 0, calc(100% - 56px) 0, calc(100% - 56px) 56px, 100% 56px, 100% 100%, 0 100%); position: relative; background: #CDBDAB; height: 400px; border-radius: 6px; overflow: hidden">
-<img class="kb" src="img/mesa.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center">
-<div style="position: absolute; left: 0; right: 0; bottom: 0; background: rgba(232,223,208,0.86); padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; gap: 16px">
-<p style="margin: 0; font-size: 14px; color: #3B2E28">02. Exame. Com a lente e as fotografias, a médica mostra o que encontrou na sua pele.</p>
-<span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border: 1px solid #231A16; border-radius: 999px; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#231A16" stroke-width="1.5"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
-</div>
-<p style="position: absolute; top: 18px; left: 22px; margin: 0; font-size: 12px; color: #231A16; background: rgba(232,223,208,0.85); padding: 3px 8px; border-radius: 4px">Imagem ilustrativa da lente e do papel do plano</p>
-</div>
-</div>
-<div style="margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px">
-<article class="reveal" style="background: #F0E9DD; color: #231A16; border: 1px solid #D3C6B3; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 20px; min-height: 300px; box-sizing: border-box">
-<p style="margin: 0; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #69584B"><span aria-hidden="true" style="display: inline-block; width: 18px; height: 2px; background: #B88A2E; vertical-align: middle; margin-right: 10px"></span>Tempo</p>
-<div style="margin-top: auto">
-<p style="margin: 0; font-family: 'Sofia Sans Condensed', sans-serif; font-weight: 380; letter-spacing: 0.005em; font-size: clamp(30px, 3.06vw, 44px); line-height: 1">60 min</p>
-<p style="margin: 10px 0 0; font-size: 16px; font-weight: 600">de consulta prevista</p>
-</div>
-<p style="margin: 0; padding-top: 16px; border-top: 1px solid #D3C6B3; font-size: 15px; line-height: 1.5; color: #69584B">Tempo para você contar a sua história sem olhar para o relógio. O retorno tem 30 minutos previstos.</p>
-</article>
-<article class="reveal" style="background: #F0E9DD; color: #231A16; border: 1px solid #D3C6B3; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 20px; min-height: 300px; box-sizing: border-box">
-<p style="margin: 0; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #69584B"><span aria-hidden="true" style="display: inline-block; width: 18px; height: 2px; background: #B88A2E; vertical-align: middle; margin-right: 10px"></span>Exame</p>
-<div style="margin-top: auto">
-<p style="margin: 0; font-family: 'Sofia Sans Condensed', sans-serif; font-weight: 380; letter-spacing: 0.005em; font-size: clamp(30px, 3.06vw, 44px); line-height: 1">Pele inteira</p>
-<p style="margin: 10px 0 0; font-size: 16px; font-weight: 600">examinada em toda consulta</p>
-</div>
-<p style="margin: 0; padding-top: 16px; border-top: 1px solid #D3C6B3; font-size: 15px; line-height: 1.5; color: #69584B">Mesmo que você venha por causa de uma mancha ou de uma pinta, a médica examina a pele toda.</p>
-</article>
-<article class="reveal" style="background: #F0E9DD; color: #231A16; border: 1px solid #D3C6B3; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 20px; min-height: 300px; box-sizing: border-box">
-<p style="margin: 0; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #69584B"><span aria-hidden="true" style="display: inline-block; width: 18px; height: 2px; background: #B88A2E; vertical-align: middle; margin-right: 10px"></span>Explicação</p>
-<div style="margin-top: auto">
-<p style="margin: 0; font-family: 'Sofia Sans Condensed', sans-serif; font-weight: 380; letter-spacing: 0.005em; font-size: clamp(30px, 3.06vw, 44px); line-height: 1">Cada etapa</p>
-<p style="margin: 10px 0 0; font-size: 16px; font-weight: 600">explicada enquanto acontece</p>
-</div>
-<p style="margin: 0; padding-top: 16px; border-top: 1px solid #D3C6B3; font-size: 15px; line-height: 1.5; color: #69584B">Você pode perguntar quantas vezes precisar. Esse tempo já está previsto na consulta.</p>
-</article>
-<article class="reveal" style="background: #231A16; color: #E8DFD0; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 20px; min-height: 300px; box-sizing: border-box">
-<p style="margin: 0; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #D9CDBB"><span aria-hidden="true" style="display: inline-block; width: 18px; height: 2px; background: #B88A2E; vertical-align: middle; margin-right: 10px"></span>Decisão</p>
-<div style="margin-top: auto">
-<p style="margin: 0; font-family: 'Sofia Sans Condensed', sans-serif; font-weight: 380; letter-spacing: 0.005em; font-size: clamp(30px, 3.06vw, 44px); line-height: 1">Com você</p>
-<p style="margin: 10px 0 0; font-size: 16px; font-weight: 600">a indicação parte da necessidade</p>
-</div>
-<p style="margin: 0; padding-top: 16px; border-top: 1px solid rgba(232,223,208,0.25); font-size: 15px; line-height: 1.5; color: #D9CDBB">Se a melhor indicação for esperar ou não fazer nada, a médica diz isso com clareza.</p>
-</article>
+<figure class="ed-fig rise d3"><div class="ed-img ed-notch" role="img" aria-label="Imagem ilustrativa: bancada da sala de preparo com toalhas dobradas e a faixa"><img class="kb" src="img/faixa.jpg" alt="" style="object-position: center 60%"></div>
+<figcaption><span>Tempo para ouvir você, consulta com uma hora prevista e cada etapa explicada.</span><span>Imagem ilustrativa, não é foto da clínica</span></figcaption></figure>
 </div>
 </section>
 
-<section id="explore" style="max-width: 1360px; margin: 0 auto; padding: 0 24px 96px">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 24px clamp(24px, 4vw, 56px); align-items: end">
-<h2 class="reveal" style="margin: 0; font-family: 'Sofia Sans Condensed', sans-serif; font-weight: 380; letter-spacing: 0.005em; font-size: clamp(46px, 6.67vw, 96px); line-height: 1; text-transform: uppercase">O cuidado<br>na Pura</h2>
-<p class="reveal" style="margin: 0 0 0 auto; max-width: 460px; text-align: right; font-size: 18px; color: #3B2E28">Os atendimentos estão organizados em quatro grupos, com os procedimentos e os equipamentos de cada um. A indicação é feita na consulta.</p>
+<section id="consulta" class="ed-sec"><div class="ed-w">
+<p class="ed-kick">A consulta</p>
+<h2 class="ed-h2 ed-d reveal">Como é<br>a consulta</h2>
+<div class="ed-art">
+<div><p class="ed-first">A médica ouve a sua história, examina a pele inteira e explica o que observou sem termos técnicos desnecessários. A conversa sobre tratamento vem depois, se fizer sentido.</p><p>Se você tem uma dúvida antiga sobre a sua pele, pode trazê-la para a consulta.</p></div>
+<blockquote class="ed-quote reveal"><p>Se a melhor indicação for esperar ou não fazer nada, a médica diz isso com clareza.</p><cite>Um dos combinados da consulta na Pura</cite></blockquote>
 </div>
+<dl class="ed-facts reveal" style="margin-bottom: 0"><div class="ed-fact"><dt>Tempo</dt><strong>60 min</strong><dd>De consulta prevista. Tempo para você contar a sua história sem olhar para o relógio. O retorno tem 30 minutos previstos.</dd></div><div class="ed-fact"><dt>Exame</dt><strong>Pele inteira</strong><dd>Examinada em toda consulta. Mesmo que você venha por causa de uma mancha ou de uma pinta, a médica examina a pele toda.</dd></div><div class="ed-fact"><dt>Explicação</dt><strong>Cada etapa</strong><dd>Explicada enquanto acontece. Você pode perguntar quantas vezes precisar. Esse tempo já está previsto na consulta.</dd></div><div class="ed-fact"><dt>Decisão</dt><strong>Com você</strong><dd>A indicação parte da necessidade. Se a melhor indicação for esperar ou não fazer nada, a médica diz isso com clareza.</dd></div></dl>
+<div class="ed-pics"><figure class="ed-fig reveal"><div class="ed-img ed-notch" role="img" aria-label="Imagem ilustrativa da sala de preparo"><img class="kb" src="img/toalhas.jpg" alt=""><span class="ed-cap">Imagem ilustrativa</span></div><figcaption><span><b>01. Preparo.</b> A equipe retira a maquiagem e faz as fotografias clínicas, avisando antes de cada passo.</span></figcaption></figure><figure class="ed-fig reveal"><div class="ed-img" role="img" aria-label="Imagem ilustrativa da lente e do papel do plano"><img class="kb" src="img/mesa.jpg" alt=""><span class="ed-cap">Imagem ilustrativa</span></div><figcaption><span><b>02. Exame.</b> Com a lente e as fotografias, a médica mostra o que encontrou na sua pele.</span></figcaption></figure></div>
+</div></section>
 
-<div style="margin-top: 16px; min-height: 740px">
+<section id="explore" class="ed-sec" style="padding-top: 0"><div class="ed-w">
+<p class="ed-kick">Atendimentos</p>
+<div class="ed-art" style="margin-top: 0; align-items: end"><h2 class="ed-h2 ed-d reveal">O cuidado<br>na Pura</h2><p style="margin: 0">Os atendimentos estão organizados em quatro grupos, com os procedimentos e os equipamentos de cada um. A indicação é feita na consulta.</p></div>
+<div class="ed-toc"><article class="ed-row reveal"><span class="ed-num" aria-hidden="true">01</span><div><h3>Consulta e diagnóstico</h3><p>A primeira consulta e os exames que ajudam no diagnóstico, como o ultrassom da pele.</p></div><div><ul class="ed-items" aria-label="Atendimentos de consulta e diagnóstico"><li>Consulta dermatológica</li><li>Ultrassom dermatológico</li><li>Tricologia</li></ul><p class="ed-eq">Equipamentos: Ultrassom dermatológico e fotografias clínicas</p></div></article><article class="ed-row reveal"><span class="ed-num" aria-hidden="true">02</span><div><h3>Manchas e textura</h3><p>Manchas, marcas de acne e mudanças na textura. O tratamento depende da causa, que é avaliada antes.</p></div><div><ul class="ed-items" aria-label="Atendimentos de manchas e textura"><li>Manchas, melasma e olheiras</li><li>Cicatrizes, acne e estrias</li><li>Peeling</li><li>Microagulhamento</li></ul><p class="ed-eq">Equipamentos: Laser Fotona [confirmar indicações]</p></div></article><article class="ed-row reveal"><span class="ed-num" aria-hidden="true">03</span><div><h3>Linhas e firmeza</h3><p>Linhas de expressão e perda de firmeza. Dá para conversar sobre o assunto sem decidir nada no mesmo dia.</p></div><div><ul class="ed-items" aria-label="Atendimentos de linhas e firmeza"><li>Rugas e linhas de expressão</li><li>Toxina botulínica</li><li>Bioestimuladores de colágeno</li><li>Flacidez</li></ul><p class="ed-eq">Equipamentos: Laser Fotona e bioestimuladores [confirmar]</p></div></article><article class="ed-row reveal"><span class="ed-num" aria-hidden="true">04</span><div><h3>Corpo e outros cuidados</h3><p>Atendimentos para o corpo e outros procedimentos feitos na clínica.</p></div><div><ul class="ed-items" aria-label="Atendimentos de corpo e outros cuidados"><li>Celulite</li><li>Drenagem linfática</li><li>Remoção de tatuagem</li></ul><p class="ed-eq">Equipamentos: [Confirmar equipamentos usados]</p></div></article></div>
+</div></section>
 
-<div style="margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 16px; align-items: stretch">
-<div style="background: #F0E9DD; border: 1px solid #D3C6B3; border-radius: 16px; padding: 8px 28px; height: 724px; box-sizing: border-box; overflow: hidden">
+<section id="equipe" class="ed-sec ed-credits"><div class="ed-w">
+<p class="ed-kick">Equipe</p>
+<h2 class="ed-h2 ed-d reveal">Quem atende</h2>
+<div class="ed-cred reveal"><b>Dra. Priscila Canellas</b><span>Médica e diretora técnica, CRM-RJ [confirmar]</span></div><div class="ed-cred reveal"><b>[Demais profissionais]</b><span>Nome, função e registro, [confirmar]</span></div>
+<a class="ed-more" href="editorial-quem-atende.html">Conhecer a equipe</a>
+</div></section>
 
-<div style="">
-<button aria-expanded="true" data-cat="0" style="width: 100%; background: none; border: none; cursor: pointer; font-family: inherit; color: #231A16; text-align: left; padding: 24px 0; min-height: 44px; display: flex; align-items: center; gap: 20px">
-<span style="font-size: 13px; letter-spacing: 0.14em; color: #69584B; flex: none">01</span>
-<span style="flex: 1; font-family: 'Sofia Sans Condensed', sans-serif; font-weight: 380; letter-spacing: 0.005em; font-size: 30px; line-height: 1.05; text-transform: uppercase">Consulta e diagnóstico</span>
-<span style="font-size: 14px; color: #69584B; flex: none">3 atendimentos</span>
-<span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 999px; display: flex; align-items: center; justify-content: center; transition: transform .3s; background: #231A16; color: #E8DFD0; transform: rotate(45deg)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg></span>
-</button>
-<div data-catpanel="0">
-<div class="rise" style="padding: 0 0 0 44px; height: 224px; box-sizing: border-box; overflow: hidden">
-<div aria-hidden="true" style="height: 2px; background: #D3C6B3; margin-bottom: 18px"><div class="bar" style="height: 2px; background: #B88A2E"></div></div>
-<p style="margin: 0 0 16px; font-size: 16px; line-height: 1.6; color: #3B2E28; max-width: 520px">A primeira consulta e os exames que ajudam no diagnóstico, como o ultrassom da pele.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<section id="casa" class="ed-sec"><div class="ed-w">
+<p class="ed-kick">A casa</p>
+<div class="ed-casa">
+<figure class="ed-fig reveal"><div class="ed-img ed-notch" role="img" aria-label="Imagem ilustrativa da recepção da clínica"><img class="kb" src="img/recepcao.jpg" alt=""><span class="ed-cap">Imagem ilustrativa, não é foto da clínica</span></div></figure>
+<div><h2 class="ed-h2 ed-d reveal" style="margin-bottom: 24px">A clínica</h2><p>A Pura é um consultório médico de dermatologia em Três Rios. O nome é da casa, e não de uma pessoa, e cada profissional assina o próprio trabalho.</p><p>O nome vem da sala de preparo, onde a pele é vista sem maquiagem antes de qualquer decisão.</p></div>
+</div>
+</div></section>
 
-<span style="border: 1px solid #BBAA94; border-radius: 999px; padding: 8px 16px; font-size: 15px; background: #E8DFD0">Consulta dermatológica</span>
-
-<span style="border: 1px solid #BBAA94; border-radius: 999px; padding: 8px 16px; font-size: 15px; background: #E8DFD0">Ultrassom dermatológico</span>
-
-<span style="border: 1px solid #BBAA94; border-radius: 999px; padding: 8px 16px; font-size: 15px; background: #E8DFD0">Tricologia</span>
-
+<section id="onde" class="ed-sec" style="padding-top: 0"><div class="ed-w">
+<div class="ed-onde">
+<div><p class="ed-kick">Endereço</p><h2 class="ed-h2 ed-d reveal">Onde estamos</h2>
+<p class="ed-addr">Rua Gomes Porto, 225, sala 505<br>Três Rios, RJ</p><p style="margin: 0; color: #69584B">[Horário de atendimento]</p>
+<div class="ed-ctas"><a class="ed-btn ink" href="https://api.whatsapp.com/send?phone=+5524993954234">Agendar pelo WhatsApp</a><a class="ed-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Gomes+Porto+225+Tres+Rios+RJ" style="color: #231A16">Ver no mapa</a></div></div>
+<div class="ed-img reveal" role="img" aria-label="Imagem ilustrativa de um corredor da clínica, capa do vídeo"><img class="kb" src="img/corredor.jpg" alt=""><span class="ed-cap">Imagem ilustrativa, o vídeo ainda será gravado</span><b class="ed-play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E8DFD0" stroke-width="1.5"><path d="M8 5l11 7-11 7z"/></svg></b></div>
 </div>
-<p style="margin: 16px 0 0; font-size: 14px; color: #69584B"><span aria-hidden="true" style="display: inline-block; width: 18px; height: 2px; background: #B88A2E; vertical-align: middle; margin-right: 10px"></span>Equipamentos: Ultrassom dermatológico e fotografias clínicas</p>
-</div>
-</div>
-</div>
-
-<div style="border-top: 1px solid #D3C6B3">
-<button aria-expanded="false" data-cat="1" style="width: 100%; background: none; border: none; cursor: pointer; font-family: inherit; color: #231A16; text-align: left; padding: 24px 0; min-height: 44px; display: flex; align-items: center; gap: 20px">
-<span style="font-size: 13px; letter-spacing: 0.14em; color: #69584B; flex: none">02</span>
-<span style="flex: 1; font-family: 'Sofia Sans Condensed', sans-serif; font-weight: 380; letter-spacing: 0.005em; font-size: 30px; line-height: 1.05; text-transform: uppercase">Manchas e textura</span>
-<span style="font-size: 14px; color: #69584B; flex: none">4 atendimentos</span>
-<span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 999px; display: flex; align-items: center; justify-content: center; transition: transform .3s; border: 1px solid #231A16; color: #231A16"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg></span>
-</button>
-<div data-catpanel="1" hidden>
-<div class="rise" style="padding: 0 0 0 44px; height: 224px; box-sizing: border-box; overflow: hidden">
-<div aria-hidden="true" style="height: 2px; background: #D3C6B3; margin-bottom: 18px"><div class="bar" style="height: 2px; background: #B88A2E"></div></div>
-<p style="margin: 0 0 16px; font-size: 16px; line-height: 1.6; color: #3B2E28; max-width: 520px">Manchas, marcas de acne e mudanças na textura. O tratamento depende da causa, que é avaliada antes.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
-
-<span style="border: 1px solid #BBAA94; border-radius: 999px; padding: 8px 16px; font-size: 15px; background: #E8DFD0">Manchas, melasma e olheiras</span>
-
-<span style="border: 1px solid #BBAA94; border-radius: 999px; padding: 8px 16px; font-size: 15px; background: #E8DFD0">Cicatrizes, acne e estrias</span>
-
-<span style="border: 1px solid #BBAA94; border-radius: 999px; padding: 8px 16px; font-size: 15px; background: #E8DFD0">Peeling</span>
-
-<span style="border: 1px solid #BBAA94; border-radius: 999px; padding: 8px 16px; font-size: 15px; background: #E8DFD0">Microagulhamento</span>
-
-</div>
-<p style="margin: 16px 0 0; font-size: 14px; color: #69584B"><span aria-hidden="true" style="display: inline-block; width: 18px; height: 2px; background: #B88A2E; vertical-align: middle; margin-right: 10px"></span>Equipamentos: Laser Fotona [confirmar indicações]</p>
-</div>
-</div>
-</div>
-
-<div style="border-top: 1px solid #D3C6B3">
-<button aria-expanded="false" data-cat="2" style="width: 100%; background: none; border: none; cursor: pointer; font-family: inherit; color: #231A16; text-align: left; padding: 24px 0; min-height: 44px; display: flex; align-items: center; gap: 20px">
-<span style="font-size: 13px; letter-spacing: 0.14em; color: #69584B; flex: none">03</span>
-<span style="flex: 1; font-family: 'Sofia Sans Condensed', sans-serif; font-weight: 380; letter-spacing: 0.005em; font-size: 30px; line-height: 1.05; text-transform: uppercase">Linhas e firmeza</span>
-<span style="font-size: 14px; color: #69584B; flex: none">4 atendimentos</span>
-<span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 999px; display: flex; align-items: center; justify-content: center; transition: transform .3s; border: 1px solid #231A16; color: #231A16"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg></span>
-</button>
-<div data-catpanel="2" hidden>
-<div class="rise" style="padding: 0 0 0 44px; height: 224px; box-sizing: border-box; overflow: hidden">
-<div aria-hidden="true" style="height: 2px; background: #D3C6B3; margin-bottom: 18px"><div class="bar" style="height: 2px; background: #B88A2E"></div></div>
-<p style="margin: 0 0 16px; font-size: 16px; line-height: 1.6; color: #3B2E28; max-width: 520px">Linhas de expressão e perda de firmeza. Dá para conversar sobre o assunto sem decidir nada no mesmo dia.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
-
-<span style="border: 1px solid #BBAA94; border-radius: 999px; padding: 8px 16px; font-size: 15px; background: #E8DFD0">Rugas e linhas de expressão</span>
-
-<span style="border: 1px solid #BBAA94; border-radius: 999px; padding: 8px 16px; font-size: 15px; background: #E8DFD0">Toxina botulínica</span>
-
-<span style="border: 1px solid #BBAA94; border-radius: 999px; padding: 8px 16px; font-size: 15px; background: #E8DFD0">Bioestimuladores de colágeno</span>
-
-<span style="border: 1px solid #BBAA94; border-radius: 999px; padding: 8px 16px; font-size: 15px; background: #E8DFD0">Flacidez</span>
-
-</div>
-<p style="margin: 16px 0 0; font-size: 14px; color: #69584B"><span aria-hidden="true" style="display: inline-block; width: 18px; height: 2px; background: #B88A2E; vertical-align: middle; margin-right: 10px"></span>Equipamentos: Laser Fotona e bioestimuladores [confirmar]</p>
-</div>
-</div>
-</div>
-
-<div style="border-top: 1px solid #D3C6B3">
-<button aria-expanded="false" data-cat="3" style="width: 100%; background: none; border: none; cursor: pointer; font-family: inherit; color: #231A16; text-align: left; padding: 24px 0; min-height: 44px; display: flex; align-items: center; gap: 20px">
-<span style="font-size: 13px; letter-spacing: 0.14em; color: #69584B; flex: none">04</span>
-<span style="flex: 1; font-family: 'Sofia Sans Condensed', sans-serif; font-weight: 380; letter-spacing: 0.005em; font-size: 30px; line-height: 1.05; text-transform: uppercase">Corpo e outros cuidados</span>
-<span style="font-size: 14px; color: #69584B; flex: none">3 atendimentos</span>
-<span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 999px; display: flex; align-items: center; justify-content: center; transition: transform .3s; border: 1px solid #231A16; color: #231A16"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg></span>
-</button>
-<div data-catpanel="3" hidden>
-<div class="rise" style="padding: 0 0 0 44px; height: 224px; box-sizing: border-box; overflow: hidden">
-<div aria-hidden="true" style="height: 2px; background: #D3C6B3; margin-bottom: 18px"><div class="bar" style="height: 2px; background: #B88A2E"></div></div>
-<p style="margin: 0 0 16px; font-size: 16px; line-height: 1.6; color: #3B2E28; max-width: 520px">Atendimentos para o corpo e outros procedimentos feitos na clínica.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
-
-<span style="border: 1px solid #BBAA94; border-radius: 999px; padding: 8px 16px; font-size: 15px; background: #E8DFD0">Celulite</span>
-
-<span style="border: 1px solid #BBAA94; border-radius: 999px; padding: 8px 16px; font-size: 15px; background: #E8DFD0">Drenagem linfática</span>
-
-<span style="border: 1px solid #BBAA94; border-radius: 999px; padding: 8px 16px; font-size: 15px; background: #E8DFD0">Remoção de tatuagem</span>
-
-</div>
-<p style="margin: 16px 0 0; font-size: 14px; color: #69584B"><span aria-hidden="true" style="display: inline-block; width: 18px; height: 2px; background: #B88A2E; vertical-align: middle; margin-right: 10px"></span>Equipamentos: [Confirmar equipamentos usados]</p>
-</div>
-</div>
-</div>
-
-</div>
-<div role="img" aria-label="Imagem ilustrativa da mesa da consulta" style="position: relative; overflow: hidden; background: #CDBDAB; height: 724px; border-radius: 16px; display: flex; align-items: flex-end; padding: 18px; box-sizing: border-box"><img class="kb" src="img/mesa.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><p style="position: relative; margin: 0; font-size: 12px; color: #231A16; background: rgba(232,223,208,0.85); padding: 3px 8px; border-radius: 4px">Imagem ilustrativa, não é foto da clínica</p></div>
-</div>
-
-</div>
-</section>
-
-<section id="equipe" style="background: #231A16; color: #E8DFD0">
-<div style="max-width: 1360px; margin: 0 auto; padding: clamp(56px, 9vw, 96px) 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: clamp(28px, 4vw, 56px); align-items: end">
-<h2 class="reveal" style="margin: 0; font-family: 'Sofia Sans Condensed', sans-serif; font-weight: 380; letter-spacing: 0.005em; font-size: clamp(46px, 6.67vw, 96px); line-height: 1; text-transform: uppercase">Quem<br>atende</h2>
-<div>
-<div style="border-top: 1px solid rgba(232,223,208,0.35); padding: 22px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px">
-<p style="margin: 0; font-size: 22px; font-weight: 500">Dra. Priscila Canellas</p>
-<p style="margin: 0; color: #D9CDBB">Médica e diretora técnica, CRM-RJ [confirmar]</p>
-</div>
-<div style="border-top: 1px solid rgba(232,223,208,0.35); border-bottom: 1px solid rgba(232,223,208,0.35); padding: 22px 0">
-<p style="margin: 0; color: #D9CDBB">[Demais profissionais: nome, função e registro]</p>
-</div>
-<a href="editorial-quem-atende.html" style="margin-top: 28px; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; color: #E8DFD0; border-bottom: 2px solid #B88A2E">Conhecer a equipe</a>
-</div>
-</div>
-</section>
-
-<section id="casa" aria-label="A casa" style="max-width: 1360px; margin: 0 auto; padding: clamp(56px, 9vw, 96px) 24px 0">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 32px">
-<div class="reveal" role="img" aria-label="Imagem ilustrativa de uma recepção vazia com luz do dia" style="position: relative; overflow: hidden; background: #CDBDAB; min-height: 440px; border-radius: 16px; display: flex; align-items: flex-end; padding: 18px; box-sizing: border-box"><img class="kb" src="img/recepcao.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center"><p style="position: relative; margin: 0; font-size: 12px; color: #231A16; background: rgba(232,223,208,0.85); padding: 3px 8px; border-radius: 4px">Imagem ilustrativa, não é foto da clínica</p></div>
-<article class="reveal" style="background: #F0E9DD; border: 1px solid #D3C6B3; border-radius: 16px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 24px">
-<p style="margin: 0; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #69584B"><span aria-hidden="true" style="display: inline-block; width: 18px; height: 2px; background: #B88A2E; vertical-align: middle; margin-right: 10px"></span>A casa</p>
-<div>
-<p style="margin: 0; font-family: 'Sofia Sans Condensed', sans-serif; font-weight: 380; letter-spacing: 0.005em; font-size: 36px; line-height: 1.1; text-transform: uppercase">A clínica</p>
-<p style="margin: 20px 0 0; font-size: 16px; line-height: 1.6; color: #3B2E28">A Pura é um consultório médico de dermatologia em Três Rios. O nome é da casa, e não de uma pessoa, e cada profissional assina o próprio trabalho.</p>
-<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #3B2E28">O nome vem da sala de preparo, onde a pele é vista sem maquiagem antes de qualquer decisão.</p>
-</div>
-</article>
-</div>
-</section>
-
-<section id="onde" style="max-width: 1360px; margin: 0 auto; padding: 16px 24px clamp(56px, 9vw, 96px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 32px">
-<div role="img" aria-label="Imagem ilustrativa de um corredor da clínica, capa do vídeo" style="position: relative; overflow: hidden; background: #3B2E28; border-radius: 6px; min-height: 420px; display: flex; align-items: center; justify-content: center">
-<img class="kb" src="img/corredor.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center">
-<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(35,26,22,0.3)"></div>
-<span aria-hidden="true" style="position: relative; width: 84px; height: 84px; border: 2px solid #E8DFD0; border-radius: 999px; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E8DFD0" stroke-width="1.5"><path d="M8 5l11 7-11 7z"/></svg></span>
-<p style="position: absolute; left: 22px; bottom: 18px; margin: 0; font-size: 12px; color: #E8DFD0; background: rgba(35,26,22,0.55); padding: 3px 8px; border-radius: 4px">Imagem ilustrativa, o vídeo ainda será gravado</p>
-</div>
-<div style="background: #F0E9DD; border: 1px solid #D3C6B3; border-radius: 16px; padding: 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px">
-<div>
-<h2 class="reveal" style="margin: 0; font-family: 'Sofia Sans Condensed', sans-serif; font-weight: 380; letter-spacing: 0.005em; font-size: clamp(32px, 3.33vw, 48px); line-height: 1; text-transform: uppercase">Onde estamos</h2>
-<p style="margin: 24px 0 0; font-size: 20px">Rua Gomes Porto, 225, sala 505<br>Três Rios, RJ</p>
-<p style="margin: 8px 0 0; color: #69584B">[Horário de atendimento]</p>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="https://api.whatsapp.com/send?phone=+5524993954234" style="text-decoration: none; background: #231A16; color: #E8DFD0; border-bottom: 3px solid #B88A2E; border-radius: 10px; padding: 16px 24px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; font-weight: 600">Agendar pelo WhatsApp</a>
-<a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Gomes+Porto+225+Tres+Rios+RJ" style="text-decoration: none; border: 1px solid #231A16; border-radius: 10px; padding: 16px 24px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; font-weight: 600">Ver no mapa</a>
-</div>
-</div>
-</section>
+</div></section>
 
 <footer style="background: #231A16; color: #E8DFD0; padding: 0 24px; overflow: hidden">
 <div style="max-width: 1360px; margin: 0 auto; padding: 96px 0 56px">
@@ -420,24 +283,8 @@ div[role="img"][style*="height"]{height:300px!important}
 <svg viewBox="0 0 1617.03 665.48" style="width: 100%; height: auto; display: block" fill="currentColor" preserveAspectRatio="xMinYMid meet"><path d="M925.22 655Q925.436 653.443 925.436 651.548V321.769H1013.188L1125.57 655H1191.991Q1191.698 652.509 1190.396 649.149L1074.746 309.956V308.898Q1118.126 291.721 1142.741 247.331Q1167.356 202.94 1167.356 137.503Q1167.356 62.606 1125.777 27.727Q1103.026 8.642 1067.289 0H865.678V651.548Q865.678 653.443 865.893 655ZM59.543 655Q59.758 653.443 59.758 651.548V355.935H118.889Q204.749 355.935 247.499 301.945Q290.249 247.955 290.249 156.822Q290.249 70.897 247.094 31.872Q222.415 9.555 183.268 0H0V651.548Q0 653.443 0.216 655ZM1295.232 655Q1295.38 654.433 1295.506 653.82L1334.311 462.253H1513.688L1552.819 653.82Q1553.063 654.432 1553.313 655H1617.013Q1617.099 652.939 1616.717 650.285L1465.441 0H1383.879L1234.128 650.285Q1233.564 652.94 1233.509 655ZM549.138 665.48Q631.487 665.48 673.652 597.608Q715.817 529.736 715.817 403.344V0H656.059V403.344Q656.059 496.026 629.689 542.987Q603.318 589.947 549.138 589.947Q495.047 589.947 468.227 542.987Q441.406 496.026 441.406 403.344V0H381.648V402.316Q381.648 531.942 423.408 598.711Q465.168 665.48 549.138 665.48ZM59.758 290.581V39.988H117.539Q174.96 39.988 202.725 67.232Q230.491 94.476 230.491 159.213Q230.491 223.221 203.67 256.901Q176.85 290.581 115.649 290.581ZM925.436 261.302V40.7H998.517Q1055.218 40.7 1081.408 62.948Q1107.598 85.197 1107.598 141.401Q1107.598 199.858 1081.723 230.58Q1055.848 261.302 997.887 261.302ZM1348.941 390.032 1396.307 156.201Q1403.507 127.79 1409.897 101.325Q1416.287 74.859 1422.587 48.63H1424.297Q1430.687 74.859 1437.392 101.624Q1444.097 128.388 1451.297 156.82L1498.935 390.032Z"/></svg>
 </div>
 </footer>
-
 </div>
 
-<script>
-(function(){
-var ibase="flex: none; width: 40px; height: 40px; border-radius: 999px; display: flex; align-items: center; justify-content: center; transition: transform .3s; ", iopen="background: #231A16; color: #E8DFD0; transform: rotate(45deg)", iclosed="border: 1px solid #231A16; color: #231A16";
-var tab='atend', cat=0, timer=null;
-var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function q(s){return Array.prototype.slice.call(document.querySelectorAll(s));}
-function setCat(i){ cat=i;
- q('[data-cat]').forEach(function(b){var n=+b.getAttribute('data-cat'); var on=n===i; b.setAttribute('aria-expanded',on?'true':'false'); var ic=b.querySelector('span[aria-hidden]:last-child'); if(ic) ic.setAttribute('style', ibase+(on?iopen:iclosed));});
- q('[data-catpanel]').forEach(function(p){var on=+p.getAttribute('data-catpanel')===i; p.hidden=!on; if(on){q('[data-catpanel="'+i+'"] .rise, [data-catpanel="'+i+'"] .bar').forEach(function(e){var c=e.className; e.className=''; void e.offsetWidth; e.className=c;});}});
-}
-function start(){ clearInterval(timer); if(reduce) return; timer=setInterval(function(){ setCat((cat+1)%4); },6000); }
-q('[data-cat]').forEach(function(b){b.addEventListener('click',function(){setCat(+b.getAttribute('data-cat')); start();});});
-start();
-})();
-</script>
 <script>document.querySelectorAll('.mnav').forEach(function(d){d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){d.removeAttribute('open');});});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.removeAttribute('open');d.querySelector('summary').focus();}});});</script>
 </body>
 </html>
