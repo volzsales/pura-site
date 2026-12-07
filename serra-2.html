@@ -98,7 +98,7 @@ div[role="img"][style*="height"]{height:300px!important}
 :root{--p:#E2DDD7;--p2:#EAE6E1;--i:#32273F;--t:#32273F;--m:#5F566A;--l:#CEC6BE;--b:#32273F}
 body,.s2{background:var(--p)}
 .s2{font-family:'DM Sans',system-ui,sans-serif;color:var(--t);font-size:16px;line-height:24px}
-.s2 div[role="img"] img{filter:none!important}.s2 div[role="img"]::after{display:none!important}.s2 div.s2-hr[role="img"] img{filter:none!important}.s2 div.s2-hr[role="img"]::after{display:none!important}
+
 .s2-w{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
 .s2-d{font-family:'Newsreader',serif;font-weight:300;letter-spacing:-.015em;line-height:1.04;color:var(--i)}
 .s2-head{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px clamp(20px,4vw,56px);max-width:1440px;margin:0 auto;box-sizing:border-box}
@@ -249,6 +249,29 @@ body,.s2{background:var(--p)}
 .s2-h1 .ln>*{display:inline-block;animation:s2up 1.6s cubic-bezier(.16,1,.3,1) both}
 .s2-h1 .ln+.ln>*{animation-delay:.18s}
 .s2-h1.rise{animation:none}
+
+/* 1. respiro número/título */
+.s2-two>div:first-child p.s2-eye,.s2-casa p.s2-eye{margin:0 0 24px}
+/* 4. fotos no tom da marca, cor real ao passar o mouse */
+.s2-hr img,.s2-ph img,.s2-land img{filter:grayscale(1) contrast(.96) brightness(1.04)!important;transition:filter .9s cubic-bezier(.16,1,.3,1)}
+.s2-si{filter:grayscale(1) brightness(.8)!important;transition:filter .9s cubic-bezier(.16,1,.3,1),opacity .6s}
+.s2 .s2-hr::after,.s2 .s2-ph::after,.s2 .s2-land::after,.s2 .s2-stage::before{content:""!important;display:block!important;position:absolute;inset:0;background:#8E92BD!important;mix-blend-mode:color;opacity:.6!important;pointer-events:none;z-index:1;transition:opacity .9s cubic-bezier(.16,1,.3,1)}
+.s2-cap{z-index:2}
+@media (hover:hover){
+.s2-hr:hover img,.s2-ph:hover img,.s2-land:hover img{filter:none!important}
+.s2-stage:hover .s2-si{filter:brightness(.8)!important}
+.s2 .s2-hr:hover::after,.s2 .s2-ph:hover::after,.s2 .s2-land:hover::after,.s2 .s2-stage:hover::before{opacity:0!important}}
+/* 2. motion em Como é a consulta */
+#consulta .s2-list{border-top-color:transparent;position:relative}
+#consulta .s2-list::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--i);transform-origin:left;animation:s2line linear both;animation-timeline:view();animation-range:entry 10% cover 30%}
+#consulta .s2-list li{position:relative;border-bottom-color:transparent;animation:none}
+#consulta .s2-list li::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--l);transform-origin:left;animation:s2line linear both;animation-timeline:view();animation-range:entry 40% cover 35%}
+#consulta .s2-list .n{animation:s2num linear both;animation-timeline:view();animation-range:entry 10% cover 30%}
+#consulta .s2-list li>div{animation:s2up linear both;animation-timeline:view();animation-range:entry 15% cover 35%}
+#consulta .s2-two>div:first-child>p:not(.s2-eye){animation:s2up linear both;animation-timeline:view();animation-range:entry 10% cover 30%}
+@keyframes s2num{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+@keyframes s2up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#consulta .s2-list::before,#consulta .s2-list li::after,#consulta .s2-list .n,#consulta .s2-list li>div,#consulta .s2-two>div:first-child>p{animation:none!important;opacity:1!important;transform:none!important}.s2-hr img,.s2-ph img,.s2-land img,.s2-si,.s2 .s2-hr::after,.s2 .s2-ph::after,.s2 .s2-land::after,.s2 .s2-stage::before{transition:none}}
 .s2-hero{overflow:clip}.s2-hero .s2-hr{margin:clamp(8px,2vw,24px) clamp(20px,4vw,56px) clamp(20px,4vw,56px) 0}.s2-hero .s2-hr img{object-position:center 62%}@media (max-width:960px){.s2-hero .s2-hr{margin:0 clamp(20px,4vw,56px) clamp(20px,4vw,56px)}}
 .s2-hr img{animation:s2zoom 2.8s cubic-bezier(.16,1,.3,1) both}
 
@@ -305,7 +328,7 @@ body,.s2{background:var(--p)}
 <div><h1 class="s2-h1 s2-d"><span class="ln"><span>Camadas</span></span><span class="ln"><em class="it">de atenção.</em></span></h1>
 <p class="s2-lead rise d1">Consultório de dermatologia da Dra. Priscila Canellas. A primeira consulta é feita por ela, com uma hora reservada para ouvir a sua história e examinar a pele inteira.</p>
 <a class="s2-btn rise d2" href="https://api.whatsapp.com/send?phone=+5524993954234">Agendar consulta pelo WhatsApp</a>
-<p class="s2-sig rise d2"><b>Dra. Priscila Canellas</b>, dermatologista, CRM-RJ [confirmar], RQE [confirmar]</p></div>
+<p class="s2-sig rise d2"><b>Dra. Priscila Canellas</b>, dermatologista, CRM-RJ 951935, RQE [confirmar]</p></div>
 <p class="s2-loc rise d3">Três Rios, RJ<br>Em expansão para Itaipava</p>
 </div>
 <div class="s2-hr" role="img" aria-label="Camadas da serra com névoa ao amanhecer"><img src="img/s6-amanhecer.jpg" alt=""></div>
@@ -314,13 +337,13 @@ body,.s2{background:var(--p)}
 <div class="s2-dg">
 <div class="s2-por reveal" role="img" aria-label="Espaço reservado para o retrato da Dra. Priscila Canellas"><span>Retrato da Dra. Priscila no consultório, a fotografar</span></div>
 <div><p class="s2-eye">A médica</p><h2 class="s2-h2 s2-d reveal">Dra. Priscila <em class="it">Canellas</em></h2>
-<p>Dermatologista, com título de especialista pela Sociedade Brasileira de Dermatologia [confirmar]. Atende pessoalmente as primeiras consultas e acompanha cada plano até o retorno, para que você não precise recontar a sua história a cada visita.</p>
-<p>[Dois ou três fatos da trajetória dela, a confirmar: onde fez a residência, serviços em que atuou, temas que estuda com mais atenção.]</p>
+<p>Priscila Canellas Barbosa Ferreira é médica dermatologista e também atua em Medicina de Família e Comunidade. Atende pessoalmente as primeiras consultas e acompanha cada plano até o retorno, para que você não precise recontar a sua história a cada visita.</p>
+<p>[Onde fez a graduação e a residência, a confirmar com a Dra. Priscila.]</p>
 <dl class="s2-cred reveal">
 <div><dt>Formação</dt><dd>Medicina, [instituição e ano]</dd></div>
 <div><dt>Residência</dt><dd>Dermatologia, [instituição]</dd></div>
-<div><dt>Título de especialista</dt><dd>Sociedade Brasileira de Dermatologia [confirmar]</dd></div>
-<div><dt>Registro</dt><dd>CRM-RJ [confirmar], RQE [confirmar]</dd></div>
+<div><dt>Áreas de atuação</dt><dd>Dermatologia e Medicina de Família e Comunidade</dd></div>
+<div><dt>Registro</dt><dd>CRM-RJ 951935, RQE [confirmar]</dd></div>
 <div><dt>Atualização recente</dt><dd>[Congressos e cursos dos últimos dois anos]</dd></div>
 </dl></div>
 </div>
@@ -355,7 +378,7 @@ body,.s2{background:var(--p)}
 <div><h4>Onde estamos</h4><p>Rua Gomes Porto, 225, sala 505</p><p>Três Rios, RJ</p><p>[Horário de atendimento]</p></div>
 <div><h4>Contato</h4><a href="https://api.whatsapp.com/send?phone=+5524993954234">WhatsApp</a><p>[Instagram]</p><p>[E-mail]</p></div>
 </div>
-<div class="s2-legal"><span>Diretora técnica: Dra. Priscila Canellas, CRM-RJ [confirmar]. Registro da clínica no CRM-RJ [confirmar].</span><span>2026, Pura.</span></div>
+<div class="s2-legal"><span>Diretora técnica: Dra. Priscila Canellas, CRM-RJ 951935. Registro da clínica no CRM-RJ [confirmar].</span><span>2026, Pura.</span></div>
 </div>
 <div class="s2-land" aria-hidden="true"><img src="img/s6-pos-chuva.jpg" alt=""></div>
 </footer>
