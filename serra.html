@@ -303,6 +303,7 @@ div[role="img"][style*="height"]{height:300px!important}
 </div>
 </div>
 
+<script>(function(){var r=matchMedia('(prefers-reduced-motion: reduce)').matches;var e=document.querySelectorAll('.s2-close');if(!e.length||r||!('IntersectionObserver' in window))return;document.documentElement.classList.add('sigjs');var o=new IntersectionObserver(function(x){x.forEach(function(i){if(i.isIntersecting){i.target.classList.add('on');o.unobserve(i.target);}});},{threshold:.35});e.forEach(function(n){o.observe(n);});})();</script>
 <script>document.querySelectorAll('.mnav').forEach(function(d){d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){d.removeAttribute('open');});});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.removeAttribute('open');d.querySelector('summary').focus();}});});</script>
 </body>
 </html>
