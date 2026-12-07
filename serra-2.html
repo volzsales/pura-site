@@ -347,6 +347,13 @@ body:has(.s2-foot){background:#EAE6E1}
 @media (max-width:900px){.s2-map{height:360px}}
 @media (prefers-reduced-motion:reduce){.s2-map iframe,.s2-map::after{transition:none}}
 
+/* filtro fixo e sutil: tom das fotos próximo da paleta, sem hover */
+.s2 .s2-hr img,.s2 .s2-ph img,.s2 .s2-land img,.s2 .s2-por img,.s2 .s2-hr:hover img,.s2 .s2-ph:hover img,.s2 .s2-land:hover img,.s2 .s2-por:hover img{filter:saturate(.55) contrast(.95) brightness(1.03)!important;transition:none!important}
+.s2 .s2-si,.s2 .s2-stage:hover .s2-si{filter:saturate(.55) brightness(.82)!important}
+.s2 .s2-hr::after,.s2 .s2-ph::after,.s2 .s2-land::after,.s2 .s2-stage::before,.s2 .s2-por::after,.s2 .s2-hr:hover::after,.s2 .s2-ph:hover::after,.s2 .s2-land:hover::after,.s2 .s2-stage:hover::before,.s2 .s2-por:hover::after{opacity:.22!important;transition:none!important}
+.s2-map iframe,.s2-map:hover iframe,.s2-map:focus-within iframe{filter:saturate(.55) contrast(.95)!important;transition:none}
+.s2-map::after,.s2-map:hover::after,.s2-map:focus-within::after{opacity:.22!important;transition:none}
+
 </style>
 
 <style>html{scroll-behavior:smooth}</style>
