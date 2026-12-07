@@ -148,6 +148,11 @@ div[role="img"][style*="height"]{height:300px!important}
 .sn-play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border:2px solid var(--l);border-radius:999px;display:flex;align-items:center;justify-content:center}
 @media (max-width:760px){.sn-hero{grid-template-columns:1fr}.sn-seal svg{width:120px}.sn-photo{aspect-ratio:4/3}.sn-field{grid-template-columns:1fr}}
 
+/* filtro fixo e sutil nas fotos, no tom da versão */
+img{filter:saturate(.45) sepia(.3) contrast(.95)!important}
+.pmap{position:relative;overflow:hidden;aspect-ratio:auto!important;min-height:0!important;max-width:100%;height:clamp(360px,40vw,560px)}
+.pmap iframe{filter:saturate(.45) sepia(.3) contrast(.95)}
+
 </style>
 
 <style>html{scroll-behavior:smooth}</style>
@@ -177,7 +182,7 @@ div[role="img"][style*="height"]{height:300px!important}
 <a class="big" href="#onde">Onde estamos</a>
 </nav>
 <div class="sheet-foot">
-<a href="https://api.whatsapp.com/send?phone=+5524993954234" class="sheet-cta">Agendar pelo WhatsApp</a>
+<a href="https://api.whatsapp.com/send?phone=+5524993954234" class="sheet-cta">Agendar consulta pelo WhatsApp</a>
 <p>Rua Gomes Porto, 225, sala 505<br>Três Rios, RJ</p>
 </div>
 </div>
@@ -190,11 +195,11 @@ div[role="img"][style*="height"]{height:300px!important}
 <div>
 <p class="sn-eye rise">Atenção com critério</p>
 <h1 class="sn-h1 sn-d rise d1">A consulta começa<br>pela sua história.</h1>
-<p class="sn-lead rise d2">Na Pura, a médica primeiro ouve o que levou você a marcar a consulta e o que já tentou antes. Só depois examina a pele e conversa sobre os caminhos possíveis.</p>
-<div class="sn-ctas rise d3"><a class="sn-btn dark" href="https://api.whatsapp.com/send?phone=+5524993954234">Agendar pelo WhatsApp</a><a class="sn-btn" href="#consulta">Ver como é a consulta</a></div>
+<p class="sn-lead rise d2">Consultório de dermatologia da Dra. Priscila Canellas. A primeira consulta é feita por ela, com uma hora reservada para ouvir a sua história e examinar a pele inteira.</p>
+<div class="sn-ctas rise d3"><a class="sn-btn dark" href="https://api.whatsapp.com/send?phone=+5524993954234">Agendar consulta pelo WhatsApp</a><a class="sn-btn" href="#consulta">Ver como é a consulta</a></div>
 </div>
 </div>
-<div class="sn-photo rise d3" role="img" aria-label="Imagem ilustrativa: bancada da sala de preparo com toalhas dobradas e a faixa"><img class="kb" src="img/faixa.jpg" alt="" style="object-position: center 60%"><span class="sn-cap">Imagem ilustrativa, não é foto da clínica</span></div>
+<div class="sn-photo rise d3" role="img" aria-label="Linho e luz natural"><img class="kb" src="img/s6-linho.jpg" alt="" style="object-position: center 60%"><span class="sn-cap">Imagem ilustrativa, não é foto da clínica</span></div>
 <div class="sn-pills"><span>Uma hora de consulta</span><span>A pele examinada por inteiro</span><span>Cada etapa explicada</span></div>
 </div>
 </section>
@@ -203,7 +208,7 @@ div[role="img"][style*="height"]{height:300px!important}
 <div class="sn-center"><svg viewBox="0 0 490.6 692.6" fill="currentColor" aria-hidden="true"><path d="M490.6 217.5 273.1 0H0V692.6H107.6V406.6H490.6V217.5ZM107.6 321V91.6H187.9L383 286.7V321Z"/></svg><h2 class="sn-h2 sn-d reveal">Como é a consulta</h2><p>A médica ouve a sua história, examina a pele inteira e explica o que observou em palavras simples. A conversa sobre tratamento vem depois, se fizer sentido.</p></div>
 <div class="sn-doc-grid">
 <div class="sn-doc reveal"><h3>Registro da consulta</h3><p class="sn-t">O que acontece na sala</p><dl style="margin: 0"><div class="sn-field"><dt>Tempo</dt><dd><strong>60 min</strong><span>De consulta prevista. Dá tempo de contar a sua história com calma. O retorno tem 30 minutos previstos.</span></dd></div><div class="sn-field"><dt>Exame</dt><dd><strong>Pele inteira</strong><span>Examinada em toda consulta. Mesmo que você venha por causa de uma mancha ou de uma pinta, a médica examina a pele toda.</span></dd></div><div class="sn-field"><dt>Explicação</dt><dd><strong>Cada etapa</strong><span>Explicada enquanto acontece. Você pode perguntar quantas vezes precisar. Esse tempo já está previsto na consulta.</span></dd></div><div class="sn-field"><dt>Decisão</dt><dd><strong>Com você</strong><span>A decisão sobre o tratamento. A médica apresenta as opções, inclusive a de esperar, e explica o que cada uma envolve antes de você decidir.</span></dd></div></dl><div class="sn-sign"><span>Assinatura de quem atendeu</span><span>Pura, consultório médico</span></div></div>
-<div class="sn-steps"><div class="sn-step reveal" role="img" aria-label="Imagem ilustrativa da sala de preparo"><img class="kb" src="img/toalhas.jpg" alt=""><span class="sn-lbl">Imagem ilustrativa da sala de preparo</span><p class="sn-note"><b>01. Preparo.</b>A equipe retira a maquiagem e faz as fotografias clínicas, avisando antes de cada passo.</p></div><div class="sn-step reveal" role="img" aria-label="Imagem ilustrativa da lente e do papel do plano"><img class="kb" src="img/mesa.jpg" alt=""><span class="sn-lbl">Imagem ilustrativa da lente e do papel do plano</span><p class="sn-note"><b>02. Exame.</b>Com a lente e as fotografias, a médica mostra o que encontrou na sua pele.</p></div></div>
+<div class="sn-steps"><div class="sn-step reveal" role="img" aria-label="Cortina de linho diante da serra"><img class="kb" src="img/s6-linho-janela.jpg" alt=""><span class="sn-lbl">Cortina de linho diante da serra</span><p class="sn-note"><b>01. Preparo.</b>A equipe retira a maquiagem e faz as fotografias clínicas, avisando antes de cada passo.</p></div><div class="sn-step reveal" role="img" aria-label="Pedra, linho e hortênsias"><img class="kb" src="img/s6-pedra-hortensia.jpg" alt=""><span class="sn-lbl">Pedra, linho e hortênsias</span><p class="sn-note"><b>02. Exame.</b>Com a lente e as fotografias, a médica mostra o que encontrou na sua pele.</p></div></div>
 </div>
 </div></section>
 
@@ -215,27 +220,35 @@ div[role="img"][style*="height"]{height:300px!important}
 <section id="equipe" class="sn-sec sn-team"><div class="sn-wrap">
 <div style="color: #F3EBE1"><svg viewBox="0 0 490.6 692.6" fill="currentColor" aria-hidden="true" style="width: 34px; height: auto"><path d="M490.6 217.5 273.1 0H0V692.6H107.6V406.6H490.6V217.5ZM107.6 321V91.6H187.9L383 286.7V321Z"/></svg></div>
 <h2 class="sn-h2 sn-d reveal" style="margin-top: 18px">Quem atende</h2>
-<div class="sn-sig"><p class="sn-name">Dra. Priscila Canellas</p><div class="sn-line" aria-hidden="true"></div><p>Médica e diretora técnica, CRM-RJ [confirmar]</p></div>
-<div class="sn-sig" style="margin-top: 28px"><p class="sn-name" style="font-size: 22px">[Demais profissionais]</p><div class="sn-line" aria-hidden="true"></div><p>Nome, função e registro [confirmar]</p></div>
+<div class="pdoc reveal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 32px 48px; align-items: center; margin: 40px 0 48px">
+<div role="img" aria-label="Retrato da Dra. Priscila Canellas" style="position: relative; overflow: hidden; aspect-ratio: 4 / 5; max-width: 420px; background: rgba(127,127,127,.15)"><img src="img/dra-priscila.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; filter: saturate(.45) sepia(.3) contrast(.95)"></div>
+<div style="max-width: 560px"><p style="margin: 0 0 16px; font-family: 'Barlow', sans-serif; font-size: 32px; line-height: 1.15">Dra. Priscila Canellas</p>
+<p style="margin: 0 0 24px; font-size: 17px; line-height: 1.65; opacity: .9">Priscila Canellas Barbosa Ferreira é médica dermatologista e também atua em Medicina de Família e Comunidade. Atende pessoalmente as primeiras consultas e acompanha cada plano até o retorno.</p>
+<dl style="margin: 0; display: grid; gap: 12px; font-size: 15px">
+<div style="display: grid; grid-template-columns: 160px 1fr; gap: 16px; padding-top: 12px; border-top: 1px solid currentColor; border-color: rgba(127,127,127,.4)"><dt style="opacity: .75">Áreas de atuação</dt><dd style="margin: 0">Dermatologia e Medicina de Família e Comunidade</dd></div>
+<div style="display: grid; grid-template-columns: 160px 1fr; gap: 16px; padding-top: 12px; border-top: 1px solid rgba(127,127,127,.4)"><dt style="opacity: .75">Registro</dt><dd style="margin: 0">CRM-RJ 52951935, RQE [confirmar]</dd></div>
+<div style="display: grid; grid-template-columns: 160px 1fr; gap: 16px; padding-top: 12px; border-top: 1px solid rgba(127,127,127,.4)"><dt style="opacity: .75">Formação</dt><dd style="margin: 0">[Graduação e residência, a confirmar]</dd></div>
+</dl></div></div>
+<div class="sn-sig"><p class="sn-name" style="font-size: 22px">[Demais profissionais]</p><div class="sn-line" aria-hidden="true"></div><p>Nome, função e registro [confirmar]</p></div>
 <a class="sn-link" href="sinete-quem-atende.html">Conhecer a equipe</a>
 </div></section>
 
 <section id="casa" class="sn-sec" style="padding-bottom: 24px"><div class="sn-wrap">
-<div class="sn-env reveal"><div class="sn-photo" role="img" aria-label="Imagem ilustrativa da recepção da clínica"><img class="kb" src="img/recepcao.jpg" alt=""><span class="sn-cap">Imagem ilustrativa, não é foto da clínica</span></div>
+<div class="sn-env reveal"><div class="sn-photo" role="img" aria-label="Hortênsias sobre pedra"><img class="kb" src="img/s6-hortensia-pedra.jpg" alt=""><span class="sn-cap">Imagem ilustrativa, não é foto da clínica</span></div>
 <div><h3>A clínica</h3><p>A Pura é um consultório médico de dermatologia em Três Rios. Cada profissional que atende aqui assina o próprio trabalho.</p><p>O nome vem da sala de preparo, onde a pele é vista sem maquiagem antes de qualquer decisão.</p></div></div>
 </div></section>
 
 <section id="onde" class="sn-sec" style="padding-top: 24px"><div class="sn-wrap">
 <div class="sn-env reveal"><div><h3>Onde estamos</h3><p style="font-size: 20px">Rua Gomes Porto, 225, sala 505<br>Três Rios, RJ</p><p style="color: #5E4F47">[Horário de atendimento]</p>
-<div class="sn-ctas"><a class="sn-btn dark" href="https://api.whatsapp.com/send?phone=+5524993954234">Agendar pelo WhatsApp</a><a class="sn-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Gomes+Porto+225+Tres+Rios+RJ">Ver no mapa</a></div></div>
-<div class="sn-photo" role="img" aria-label="Imagem ilustrativa de um corredor da clínica, capa do vídeo"><img class="kb" src="img/corredor.jpg" alt=""><span class="sn-cap">Imagem ilustrativa, o vídeo ainda será gravado</span><b class="sn-play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F3EBE1" stroke-width="1.5"><path d="M8 5l11 7-11 7z"/></svg></b></div></div>
+<div class="sn-ctas"><a class="sn-btn dark" href="https://api.whatsapp.com/send?phone=+5524993954234">Agendar consulta pelo WhatsApp</a><a class="sn-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Gomes+Porto+225+Tres+Rios+RJ">Ver no mapa</a></div></div>
+<div class="sn-photo pmap"><iframe title="Mapa do consultório na Rua Gomes Porto, 225, Três Rios" src="https://www.google.com/maps?q=Rua+Gomes+Porto,+225,+Tr%C3%AAs+Rios,+RJ&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0"></iframe></div></div>
 </div></section>
 
 <footer style="background: #4A1F24; color: #F3EBE1; padding: 0 24px; overflow: hidden">
 <div style="max-width: 1360px; margin: 0 auto; padding: 96px 0 56px">
-<h2 class="reveal" style="margin: 0; max-width: 820px; font-family: 'Barlow', sans-serif; letter-spacing: 0.01em; font-weight: 400; font-size: clamp(36px, 4.44vw, 64px); line-height: 1.02; text-transform: uppercase">Agende a sua<br>primeira consulta</h2>
-<p class="reveal" style="margin: 24px 0 0; max-width: 560px; font-size: 18px; color: #EBDDD0">Você agenda pelo WhatsApp. Se quiser, já conte na mensagem o que levou você a procurar a clínica.</p>
-<a href="https://api.whatsapp.com/send?phone=+5524993954234" style="margin-top: 32px; display: inline-flex; align-items: stretch; text-decoration: none; background: #F3EBE1; color: #2A1E1C; border-radius: 10px; overflow: hidden; min-height: 52px; font-weight: 600"><span style="display: flex; align-items: center; padding: 0 24px">Agendar pelo WhatsApp</span><span aria-hidden="true" style="display: flex; align-items: center; justify-content: center; width: 44px; align-self: stretch; background: #C9A227; color: #2A1E1C"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
+<h2 class="reveal" style="margin: 0; max-width: 820px; font-family: 'Barlow', sans-serif; letter-spacing: 0.01em; font-weight: 400; font-size: clamp(36px, 4.44vw, 64px); line-height: 1.02; text-transform: uppercase">Sua história tem lugar nesta conversa.</h2>
+<p class="reveal" style="margin: 24px 0 0; max-width: 560px; font-size: 18px; color: #EBDDD0"><b>Dra. Priscila Canellas</b><br>Médica, CRM-RJ 52951935</p>
+<a href="https://api.whatsapp.com/send?phone=+5524993954234" style="margin-top: 32px; display: inline-flex; align-items: stretch; text-decoration: none; background: #F3EBE1; color: #2A1E1C; border-radius: 10px; overflow: hidden; min-height: 52px; font-weight: 600"><span style="display: flex; align-items: center; padding: 0 24px">Agendar consulta pelo WhatsApp</span><span aria-hidden="true" style="display: flex; align-items: center; justify-content: center; width: 44px; align-self: stretch; background: #C9A227; color: #2A1E1C"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
 </div>
 <div style="position: relative; max-width: 1360px; margin: 0 auto">
 <div aria-hidden="true" style="position: absolute; top: 0; right: 0; width: 120px; height: 6px; background: #C9A227; transform-origin: right top; transform: translate(-6px, 55px) rotate(45deg)"></div>
@@ -244,32 +257,16 @@ div[role="img"][style*="height"]{height:300px!important}
 <div style="flex: 1 1 320px; max-width: 380px; display: flex; flex-direction: column; gap: 28px">
 <a href="#inicio" aria-label="Pura, início" style="color: #2A1E1C; display: inline-flex; width: fit-content"><svg role="img" aria-label="Pura" viewBox="0 0 2321 701" style="height: 28px; width: auto; display: block" fill="currentColor"><path d="M490.6 217.5 273.1 0H0V692.6H107.6V406.6H490.6V217.5ZM107.6 321V91.6H187.9L383 286.7V321Z"/><path d="M573.1 469.8Q573.1 538.7 604 591.2Q634.9 643.6 690.8 672.1Q746.9 700.6 819.9 700.6Q893.9 700.6 950 672.1Q1005.9 643.6 1036.2 591.2Q1066.7 538.7 1066.7 469.8V8.8Q1066.7 5.5 1064.4 3.3Q1062.1 1 1058.9 1H966.9Q963.6 1 961.3 3.3Q959.1 5.5 959.1 8.8V471.8Q959.1 532.5 920.8 570.8Q882.6 609 819.9 609Q757.1 609 718.9 570.8Q680.7 532.5 680.7 471.8V8.8Q680.7 5.5 678.4 3.3Q676.1 1 672.9 1H580.9Q577.6 1 575.3 3.3Q573.1 5.5 573.1 8.8Z"/><path d="M1595.3 686.1 1595.3 686.1Q1598.2 692.6 1605.5 692.6H1701.5Q1708.3 692.6 1708.3 688.8Q1708.3 687.8 1706.7 684.7L1565.7 393.6Q1563.8 389.8 1565.7 385.9Q1567.7 381.9 1571.7 381.6Q1633 363 1667.6 315.8Q1702.3 268.4 1702.3 200.8Q1702.3 141.9 1676.8 96.3Q1651.4 50.9 1605.4 26Q1559.4 1 1499.5 1H1224.5Q1221.2 1 1218.9 3.3Q1216.7 5.5 1216.7 8.8V684.8Q1216.7 688.1 1218.9 690.3Q1221.2 692.6 1224.5 692.6H1316.5Q1319.7 692.6 1322 690.3Q1324.3 688.1 1324.3 684.8V400.8Q1324.3 396.6 1326.7 394.1Q1329.2 391.6 1333.5 391.6H1453.5Q1460 391.6 1463.2 397.9L1463.2 398ZM1324.3 101.8Q1324.3 97.6 1326.7 95.1Q1329.2 92.6 1333.5 92.6H1483.5Q1533.2 92.6 1563.9 122.8Q1594.7 153 1594.7 201.8Q1594.7 250.6 1563.9 280.3Q1533.1 310 1483.5 310H1333.5Q1329.2 310 1326.7 307.5Q1324.3 305 1324.3 300.8Z"/><path d="M2204.6 685.6 2204.6 685.6Q2206.7 692.6 2213.6 692.6H2313.6Q2317.6 692.6 2319.2 691.3Q2320.4 690.3 2320.4 687.8Q2320.4 685.8 2319.8 684.7L2319.7 684.4L2101.6 8.1Q2099.4 1 2092.6 1H1967.6Q1960.7 1 1958.6 8L1741.6 684Q1740.2 688.8 1741.8 690.6Q1743.5 692.6 1747.6 692.6H1847.6Q1854.4 692.6 1856.5 685.6L1889.7 578.2L1889.8 577.9Q1893 571.6 1898.6 571.6H2162.6Q2168.2 571.6 2171.3 577.9L2171.5 578.2ZM1928.6 489Q1924.7 489 1922.5 486.7Q1919.5 483.7 1920.4 478.1L1920.5 477.8L2022.5 142.7Q2024.3 135.6 2029.6 135.6Q2034.8 135.6 2036.6 142.7L2139.6 477.5L2139.6 477.6Q2141.3 482.7 2138.8 485.9Q2136.5 489 2131.6 489Z"/></svg></a>
 <div style="display: flex; align-items: center; gap: 18px"><svg role="img" aria-label="Sinete da Pura" viewBox="0 0 491 693" style="height: 56px; width: auto; flex: none" fill="#4A1F24"><path d="M490.6 217.5 273.1 0H0V692.6H107.6V406.6H490.6V217.5ZM107.6 321V91.6H187.9L383 286.7V321Z"/></svg><p style="margin: 0; font-family: 'Barlow', sans-serif; letter-spacing: 0.01em; font-weight: 500; font-size: 28px; line-height: 1.1; text-transform: uppercase">Atenção<br>com critério.</p></div>
-<a href="https://api.whatsapp.com/send?phone=+5524993954234" style="display: inline-flex; align-items: stretch; width: fit-content; text-decoration: none; background: #2A1E1C; color: #F3EBE1; border-radius: 10px; overflow: hidden; min-height: 48px; font-weight: 600; font-size: 15px"><span style="display: flex; align-items: center; padding: 0 20px">Agendar consulta</span><span aria-hidden="true" style="display: flex; align-items: center; justify-content: center; width: 44px; align-self: stretch; background: #3B2E28; color: #F3EBE1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
 </div>
-<nav aria-label="Rodapé" style="flex: 2 1 560px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 32px">
-<div style="border-left: 1px solid #D9CCBC; padding-left: 20px">
-<p style="margin: 0 0 16px; font-weight: 600">A Pura</p>
-<p style="margin: 0 0 10px"><a href="#consulta" style="text-decoration: none; color: #3B2E28">Como é a consulta</a></p>
-<p style="margin: 0 0 10px"><a href="#explore" style="text-decoration: none; color: #3B2E28">Atendimentos</a></p>
-<p style="margin: 0 0 10px"><a href="#explore" style="text-decoration: none; color: #3B2E28">Tecnologias</a></p>
-<p style="margin: 0"><a href="sinete-quem-atende.html" style="text-decoration: none; color: #3B2E28">Quem atende</a></p>
-</div>
-<div style="border-left: 1px solid #D9CCBC; padding-left: 20px">
-<p style="margin: 0 0 16px; font-weight: 600">Onde estamos</p>
-<p style="margin: 0 0 10px; color: #3B2E28">Rua Gomes Porto, 225, sala 505</p>
-<p style="margin: 0 0 10px; color: #3B2E28">Três Rios, RJ</p>
-<p style="margin: 0; color: #3B2E28">[Horário de atendimento]</p>
-</div>
-<div style="border-left: 1px solid #D9CCBC; padding-left: 20px">
+<div aria-label="Contato" style="flex: 0 1 280px"><div style="border-left: 1px solid #D9CCBC; padding-left: 20px">
 <p style="margin: 0 0 16px; font-weight: 600">Contato</p>
 <p style="margin: 0 0 10px"><a href="https://api.whatsapp.com/send?phone=+5524993954234" style="text-decoration: none; color: #3B2E28">WhatsApp</a></p>
 <p style="margin: 0 0 10px; color: #3B2E28">[Instagram]</p>
 <p style="margin: 0; color: #3B2E28">[E-mail]</p>
-</div>
-</nav>
+</div></div>
 </div>
 <div style="margin-top: 48px; padding: 24px 0; border-top: 1px solid #D9CCBC; display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; font-size: 14px; color: #5E4F47">
-<p style="margin: 0">Diretora técnica: Dra. Priscila Canellas, CRM-RJ [confirmar]. Registro da clínica no CRM-RJ [confirmar].</p>
+<p style="margin: 0">Diretora técnica: Dra. Priscila Canellas, CRM-RJ 52951935. Registro da clínica no CRM-RJ 52951935.</p>
 <p style="margin: 0">2026, Pura. Consultório médico de dermatologia em Três Rios, RJ.</p>
 </div>
 </div>
