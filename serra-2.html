@@ -395,6 +395,16 @@ body:has(.s2-foot){background:#EAE6E1}
 .s2-top .s2-sig{animation-delay:.85s}
 @media (prefers-reduced-motion:reduce){.s2 .s2-band .s2-ly,.s2-bar{animation:none!important;opacity:1;filter:none;transform:none}}
 </style>
+<style>
+/* motions inspirados no sensiq: expansão da faixa e da seção da médica, contagem dos minutos */
+html{overflow-x:clip}
+@keyframes s2open{from{clip-path:inset(0 var(--g))}to{clip-path:inset(0 0)}}
+@media (min-width:961px) and (prefers-reduced-motion:no-preference){@supports (animation-timeline: scroll()){
+.s2-top{--g:max(clamp(20px,4vw,56px),calc((100vw - 1440px)/2 + clamp(20px,4vw,56px)))}
+.s2-top .s2-band{width:100vw;margin-left:calc(50% - 50vw);aspect-ratio:auto;height:calc((100vw - 2*var(--g))/3);animation:s2open linear both;animation-timeline:scroll(root);animation-range:0 70vh}
+#medica.s2-doc{--g:max(clamp(20px,4vw,56px),calc((100vw - 1440px)/2 + clamp(20px,4vw,56px)));animation:s2open linear both;animation-timeline:scroll(root);animation-range:0 70vh}
+}}
+</style>
 </head>
 <body>
 <details class="vsw"><summary aria-label="Trocar versão da página, atual Serra 2.0">Versão <b>Serra 2.0</b></summary><nav aria-label="Versões da página"><a href="laboratorio.html">Laboratório</a><a href="sinete.html">Sinete</a><a href="editorial.html">Editorial</a><a href="serra.html">Serra</a><a href="serra-2.html" aria-current="page">Serra 2.0</a></nav></details>
@@ -447,7 +457,7 @@ body:has(.s2-foot){background:#EAE6E1}
 </div></section>
 <section id="consulta" class="s2-sec"><div class="s2-w">
 <div class="s2-two"><div><p class="s2-eye">01</p><h2 class="s2-h2 s2-d reveal">Como é <em class="it">a consulta</em></h2><p>A médica ouve a sua história, examina a pele inteira e explica o que observou em palavras simples. A conversa sobre tratamento vem depois, se fizer sentido.</p></div>
-<ol class="s2-list reveal"><li><span class="n">01</span><div><h3>60 min</h3><p>De consulta prevista. Dá tempo de contar a sua história com calma. O retorno tem 30 minutos previstos.</p></div></li><li><span class="n">02</span><div><h3>Pele inteira</h3><p>Examinada em toda consulta. Mesmo que você venha por causa de uma mancha ou de uma pinta, a médica examina a pele toda.</p></div></li><li><span class="n">03</span><div><h3>Cada etapa</h3><p>Explicada enquanto acontece. Você pode perguntar quantas vezes precisar. Esse tempo já está previsto na consulta.</p></div></li><li><span class="n">04</span><div><h3>Com você</h3><p>A decisão sobre o tratamento. A médica apresenta as opções, inclusive a de esperar, e explica o que cada uma envolve antes de você decidir.</p></div></li></ol></div>
+<ol class="s2-list reveal"><li><span class="n">01</span><div><h3><span class="s2-count" data-to="60">60</span> min</h3><p>De consulta prevista. Dá tempo de contar a sua história com calma. O retorno tem 30 minutos previstos.</p></div></li><li><span class="n">02</span><div><h3>Pele inteira</h3><p>Examinada em toda consulta. Mesmo que você venha por causa de uma mancha ou de uma pinta, a médica examina a pele toda.</p></div></li><li><span class="n">03</span><div><h3>Cada etapa</h3><p>Explicada enquanto acontece. Você pode perguntar quantas vezes precisar. Esse tempo já está previsto na consulta.</p></div></li><li><span class="n">04</span><div><h3>Com você</h3><p>A decisão sobre o tratamento. A médica apresenta as opções, inclusive a de esperar, e explica o que cada uma envolve antes de você decidir.</p></div></li></ol></div>
 <div class="s2-pics"><figure class="s2-pic reveal"><div class="s2-ph" role="img" aria-label="Cortina de linho diante da serra"><img src="img/s6-linho-janela.jpg" alt=""><span class="s2-cap">Imagem ilustrativa</span></div><figcaption><span>01</span><div><b>Preparo</b>A equipe retira a maquiagem e faz as fotografias clínicas, avisando antes de cada passo.</div></figcaption></figure><figure class="s2-pic reveal"><div class="s2-ph" role="img" aria-label="Pedra, linho e hortênsias"><img src="img/s6-pedra-hortensia.jpg" alt=""><span class="s2-cap">Imagem ilustrativa</span></div><figcaption><span>02</span><div><b>Exame</b>Com a lente e as fotografias, a médica mostra o que encontrou na sua pele.</div></figcaption></figure></div>
 </div></section>
 <section id="explore" class="s2-tr">
@@ -484,5 +494,6 @@ body:has(.s2-foot){background:#EAE6E1}
 
 <script>(function(){var r=matchMedia('(prefers-reduced-motion: reduce)').matches;var e=document.querySelectorAll('.s2-close');if(!e.length||r||!('IntersectionObserver' in window))return;document.documentElement.classList.add('sigjs');var o=new IntersectionObserver(function(x){x.forEach(function(i){if(i.isIntersecting){i.target.classList.add('on');o.unobserve(i.target);}});},{threshold:.35});e.forEach(function(n){o.observe(n);});})();</script>
 <script>document.querySelectorAll('.mnav').forEach(function(d){d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){d.removeAttribute('open');});});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.removeAttribute('open');d.querySelector('summary').focus();}});});</script>
+<script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;document.querySelectorAll('.s2-count').forEach(function(el){var to=+el.dataset.to;el.textContent='0';var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.disconnect();var t0=performance.now(),d=1400;(function f(t){var k=Math.min(1,(t-t0)/d);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f);})(t0);},{threshold:.6});io.observe(el);});})();</script>
 </body>
 </html>
