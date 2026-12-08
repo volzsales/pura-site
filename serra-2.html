@@ -357,6 +357,22 @@ body:has(.s2-foot){background:#EAE6E1}
 </style>
 
 <style>html{scroll-behavior:smooth}</style>
+<style>
+.s2-bar{border-bottom:1px solid #CEC6BE}
+.s2 .s2-head{padding:16px clamp(20px,4vw,56px)}
+.s2-top{max-width:1440px;margin:0 auto;padding:96px clamp(20px,4vw,56px) 0;box-sizing:border-box}
+.s2-tg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:48px;align-items:end}
+.s2-kick{margin:0 0 24px;font-size:16px;line-height:24px;color:#5F566A}
+.s2-top .s2-h1{font-size:clamp(56px,7.2vw,112px);line-height:1}
+.s2-top .s2-lead{margin:0;max-width:360px;font-size:18px;line-height:28px}
+.s2-top .s2-btn{margin-top:24px}
+.s2-top .s2-sig{margin:32px 0 0}
+.s2-band{margin:56px 0 0;aspect-ratio:3/1;overflow:hidden;background:#8E92BD}
+.s2 .s2-band img{filter:none!important}.s2 .s2-band::after{content:none!important}
+.s2-band img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+@media (max-width:960px){.s2-top{padding-top:56px}.s2-tg{grid-template-columns:1fr;gap:32px}.s2-band{margin-top:40px;aspect-ratio:auto;height:280px;margin-left:calc(-1*clamp(20px,4vw,56px));margin-right:calc(-1*clamp(20px,4vw,56px))}.s2-band img{object-position:42% center}}
+@media (max-width:640px){.s2-top .s2-btn{width:100%;justify-content:center}}
+</style>
 </head>
 <body>
 <details class="vsw"><summary aria-label="Trocar versão da página, atual Serra 2.0">Versão <b>Serra 2.0</b></summary><nav aria-label="Versões da página"><a href="laboratorio.html">Laboratório</a><a href="sinete.html">Sinete</a><a href="editorial.html">Editorial</a><a href="serra.html">Serra</a><a href="serra-2.html" aria-current="page">Serra 2.0</a></nav></details>
@@ -364,7 +380,7 @@ body:has(.s2-foot){background:#EAE6E1}
 
 <div style="background: #E2DDD7">
 <div class="s2">
-<header class="s2-head"><a href="#inicio" aria-label="Pura, início" style="display: flex; align-items: center; min-height: 44px"><svg role="img" aria-label="Pura" style="height: 40px; width: auto; display: block" viewBox="0 0 3911 1447" fill="currentColor"><g transform="translate(-12 1073) scale(1 -1)"><path transform="translate(0 0)" d="M935 494Q935 709 848.5 819.0Q762 929 601 929Q547 929 496.0 917.0Q445 905 391.5 876.5Q338 848 275 798L261 812Q334 880 394.0 925.0Q454 970 503.5 996.0Q553 1022 595.5 1033.0Q638 1044 677 1044Q808 1044 901.5 984.5Q995 925 1045.0 817.5Q1095 710 1095 563Q1095 379 1025.0 248.5Q955 118 834.5 49.0Q714 -20 560 -20Q498 -20 436.5 -9.0Q375 2 319.5 24.5Q264 47 218 83H330V-317.6L488 -338.40000000000003V-356.0H35V-338.40000000000003L180 -317.6V894Q167 901 146.0 910.5Q125 920 96.0 934.0Q67 948 30 967V984L325 1055H330V890V252Q330 189 362.0 136.5Q394 84 452.5 52.5Q511 21 590 21Q699 21 776.5 78.0Q854 135 894.5 241.0Q935 347 935 494Z"/><path transform="translate(1125 0)" d="M326 320Q326 239 349.5 188.0Q373 137 422.0 114.0Q471 91 551 91Q634 91 712.0 116.5Q790 142 843 176L854 155Q779 101 722.5 66.5Q666 32 621.5 13.0Q577 -6 536.5 -13.0Q496 -20 452 -20Q305 -20 240.5 56.5Q176 133 176 304V951L-11 985V1017L335 1036L326 953ZM806 -28V152V951L620 985V1017L967 1036L957 953V87Q966 84 987.5 77.5Q1009 71 1035.5 63.5Q1062 56 1086.5 48.5Q1111 41 1127 36V18L813 -28Z"/><path transform="translate(2203 0)" d="M662 1042Q701 1042 723.0 1020.0Q745 998 745 960Q745 915 717.0 887.5Q689 860 646 860Q626 860 606.5 864.5Q587 869 565.5 874.0Q544 879 515 879Q483 879 455.0 868.5Q427 858 397.0 836.5Q367 815 327 780V815Q405 892 458.5 938.0Q512 984 548.5 1006.0Q585 1028 611.0 1035.0Q637 1042 662 1042ZM341 849V48L505 22V0H46V22L191 48V894Q178 901 157.0 910.5Q136 920 107.0 934.0Q78 948 41 967V984L336 1055H341Z"/><path transform="translate(2920 0)" d="M713 664 720 628Q564 579 468.5 536.0Q373 493 324.5 452.0Q276 411 259.0 366.5Q242 322 242 270Q242 180 295.0 131.5Q348 83 430 83Q495 83 546.0 109.0Q597 135 627.0 183.5Q657 232 657 301V752Q657 861 604.5 919.5Q552 978 439 978Q384 978 329.5 968.0Q275 958 232 938L289 977Q285 940 278.5 904.0Q272 868 263.5 840.0Q255 812 244 798Q232 784 208.5 776.0Q185 768 160 768Q128 768 109.0 781.0Q90 794 90 821Q90 860 130.5 899.5Q171 939 234.0 971.5Q297 1004 368.5 1023.5Q440 1043 502 1043Q616 1043 682.5 1009.0Q749 975 778.0 913.0Q807 851 807 768V178Q807 140 816.6216216216217 118.97297297297297Q826.2432432432432 97.94594594594595 842.2792792792793 90.06756756756758Q858.3153153153153 82.1891891891892 878.3603603603603 84.21621621621621Q905.6216216216217 86.97297297297297 930.0765765765766 98.94594594594594Q954.5315315315315 110.91891891891892 985 139V116Q934.4864864864865 39.89189189189189 893.5945945945946 12.756756756756754Q852.7027027027027 -14.378378378378379 807.8018018018018 -18.91891891891892Q752 -19 717.5 5.5Q683 30 668.5 83.5Q654 137 654 222L659 224Q642 149 600.5 94.5Q559 40 501.0 10.0Q443 -20 374 -20Q247 -20 166.5 46.5Q86 113 86 240Q86 305 107.5 354.5Q129 404 193.0 450.0Q257 496 382.0 547.0Q507 598 713 664Z"/></g></svg></a>
+<div class="s2-bar"><header class="s2-head"><a href="#inicio" aria-label="Pura, início" style="display: flex; align-items: center; min-height: 44px"><svg role="img" aria-label="Pura" style="height: 32px; width: auto; display: block" viewBox="0 0 3911 1447" fill="currentColor"><g transform="translate(-12 1073) scale(1 -1)"><path transform="translate(0 0)" d="M935 494Q935 709 848.5 819.0Q762 929 601 929Q547 929 496.0 917.0Q445 905 391.5 876.5Q338 848 275 798L261 812Q334 880 394.0 925.0Q454 970 503.5 996.0Q553 1022 595.5 1033.0Q638 1044 677 1044Q808 1044 901.5 984.5Q995 925 1045.0 817.5Q1095 710 1095 563Q1095 379 1025.0 248.5Q955 118 834.5 49.0Q714 -20 560 -20Q498 -20 436.5 -9.0Q375 2 319.5 24.5Q264 47 218 83H330V-317.6L488 -338.40000000000003V-356.0H35V-338.40000000000003L180 -317.6V894Q167 901 146.0 910.5Q125 920 96.0 934.0Q67 948 30 967V984L325 1055H330V890V252Q330 189 362.0 136.5Q394 84 452.5 52.5Q511 21 590 21Q699 21 776.5 78.0Q854 135 894.5 241.0Q935 347 935 494Z"/><path transform="translate(1125 0)" d="M326 320Q326 239 349.5 188.0Q373 137 422.0 114.0Q471 91 551 91Q634 91 712.0 116.5Q790 142 843 176L854 155Q779 101 722.5 66.5Q666 32 621.5 13.0Q577 -6 536.5 -13.0Q496 -20 452 -20Q305 -20 240.5 56.5Q176 133 176 304V951L-11 985V1017L335 1036L326 953ZM806 -28V152V951L620 985V1017L967 1036L957 953V87Q966 84 987.5 77.5Q1009 71 1035.5 63.5Q1062 56 1086.5 48.5Q1111 41 1127 36V18L813 -28Z"/><path transform="translate(2203 0)" d="M662 1042Q701 1042 723.0 1020.0Q745 998 745 960Q745 915 717.0 887.5Q689 860 646 860Q626 860 606.5 864.5Q587 869 565.5 874.0Q544 879 515 879Q483 879 455.0 868.5Q427 858 397.0 836.5Q367 815 327 780V815Q405 892 458.5 938.0Q512 984 548.5 1006.0Q585 1028 611.0 1035.0Q637 1042 662 1042ZM341 849V48L505 22V0H46V22L191 48V894Q178 901 157.0 910.5Q136 920 107.0 934.0Q78 948 41 967V984L336 1055H341Z"/><path transform="translate(2920 0)" d="M713 664 720 628Q564 579 468.5 536.0Q373 493 324.5 452.0Q276 411 259.0 366.5Q242 322 242 270Q242 180 295.0 131.5Q348 83 430 83Q495 83 546.0 109.0Q597 135 627.0 183.5Q657 232 657 301V752Q657 861 604.5 919.5Q552 978 439 978Q384 978 329.5 968.0Q275 958 232 938L289 977Q285 940 278.5 904.0Q272 868 263.5 840.0Q255 812 244 798Q232 784 208.5 776.0Q185 768 160 768Q128 768 109.0 781.0Q90 794 90 821Q90 860 130.5 899.5Q171 939 234.0 971.5Q297 1004 368.5 1023.5Q440 1043 502 1043Q616 1043 682.5 1009.0Q749 975 778.0 913.0Q807 851 807 768V178Q807 140 816.6216216216217 118.97297297297297Q826.2432432432432 97.94594594594595 842.2792792792793 90.06756756756758Q858.3153153153153 82.1891891891892 878.3603603603603 84.21621621621621Q905.6216216216217 86.97297297297297 930.0765765765766 98.94594594594594Q954.5315315315315 110.91891891891892 985 139V116Q934.4864864864865 39.89189189189189 893.5945945945946 12.756756756756754Q852.7027027027027 -14.378378378378379 807.8018018018018 -18.91891891891892Q752 -19 717.5 5.5Q683 30 668.5 83.5Q654 137 654 222L659 224Q642 149 600.5 94.5Q559 40 501.0 10.0Q443 -20 374 -20Q247 -20 166.5 46.5Q86 113 86 240Q86 305 107.5 354.5Q129 404 193.0 450.0Q257 496 382.0 547.0Q507 598 713 664Z"/></g></svg></a>
 <nav class="s2-nav" aria-label="Principal"><a href="#medica">A médica</a><a href="#consulta">A consulta</a><a href="#explore">Atendimentos</a><a href="#equipe">Equipe</a><a href="#onde">Onde estamos</a></nav>
 <details class="mnav">
 <summary><span class="mopen">Menu</span><span class="mclose">Fechar</span><span aria-hidden="true" class="mico"></span></summary>
@@ -381,16 +397,16 @@ body:has(.s2-foot){background:#EAE6E1}
 <p>Rua Gomes Porto, 225, sala 505<br>Três Rios, RJ</p>
 </div>
 </div>
-</details></header>
-<section id="inicio" class="s2-hero">
-<div class="s2-hl">
-<div><h1 class="s2-h1 s2-d"><span class="ln"><span>Camadas</span></span><span class="ln"><em class="it">de atenção.</em></span></h1>
-<p class="s2-lead rise d1">Consultório de dermatologia da Dra. Priscila Canellas. A primeira consulta é feita por ela, com uma hora reservada para ouvir a sua história e examinar a pele inteira.</p>
-<a class="s2-btn rise d2" href="https://api.whatsapp.com/send?phone=+5524993954234">Agendar consulta pelo WhatsApp</a>
-<p class="s2-sig rise d2"><b>Dra. Priscila Canellas</b>, dermatologista, CRM-RJ 52951935, RQE [confirmar]</p></div>
-<p class="s2-loc rise d3">Três Rios, RJ</p>
+</details></header></div>
+<section id="inicio" class="s2-top">
+<div class="s2-tg">
+<div class="s2-tl"><p class="s2-kick rise">Consultório de dermatologia em Três Rios</p>
+<h1 class="s2-h1 s2-d"><span class="ln"><span>Camadas</span></span><span class="ln"><em class="it">de atenção.</em></span></h1></div>
+<div class="s2-tr2"><p class="s2-lead rise d1">A primeira consulta é feita pela Dra. Priscila Canellas, com uma hora reservada para ouvir a sua história e examinar a pele inteira.</p>
+<a class="s2-btn rise d2" href="https://api.whatsapp.com/send?phone=+5524993954234">Agendar consulta pelo WhatsApp</a></div>
 </div>
-<div class="s2-hr" role="img" aria-label="Camadas da serra com névoa ao amanhecer"><img src="img/s6-amanhecer.jpg" alt=""></div>
+<p class="s2-sig rise d2"><b>Dra. Priscila Canellas</b>, dermatologista, CRM-RJ 52951935, RQE [confirmar]</p>
+<div class="s2-band rise d3" role="img" aria-label="Serra em névoa ao entardecer que, em primeiro plano, se transforma em pele"><img src="img/serra-pele.jpg" alt="" width="1600" height="533"></div>
 </section>
 <section id="medica" class="s2-doc"><div class="s2-w">
 <div class="s2-dg">
