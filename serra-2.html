@@ -398,11 +398,12 @@ body:has(.s2-foot){background:#EAE6E1}
 <style>
 /* motions inspirados no sensiq: expansão da faixa e da seção da médica, contagem dos minutos */
 html{overflow-x:clip}
+.s2{container-type:inline-size}
 @keyframes s2open{from{clip-path:inset(0 var(--g))}to{clip-path:inset(0 0)}}
 @media (min-width:961px) and (prefers-reduced-motion:no-preference){@supports (animation-timeline: scroll()){
-.s2-top{--g:max(clamp(20px,4vw,56px),calc((100vw - 1440px)/2 + clamp(20px,4vw,56px)))}
-.s2-top .s2-band{width:100vw;margin-left:calc(50% - 50vw);aspect-ratio:auto;height:calc((100vw - 2*var(--g))/3);animation:s2open linear both;animation-timeline:scroll(root);animation-range:0 70vh}
-#medica.s2-doc{--g:max(clamp(20px,4vw,56px),calc((100vw - 1440px)/2 + clamp(20px,4vw,56px)));animation:s2open linear both;animation-timeline:scroll(root);animation-range:0 70vh}
+.s2-top{--g:max(clamp(20px,4vw,56px),calc((100cqw - 1440px)/2 + clamp(20px,4vw,56px)))}
+.s2-top .s2-band{width:100cqw;margin-left:calc(50% - 50cqw);aspect-ratio:auto;height:calc((100cqw - 2*var(--g))/3);animation:s2open linear both;animation-timeline:scroll(root);animation-range:0 70vh}
+#medica.s2-doc{--g:max(clamp(20px,4vw,56px),calc((100cqw - 1440px)/2 + clamp(20px,4vw,56px)));animation:s2open linear both;animation-timeline:scroll(root);animation-range:0 70vh}
 }}
 </style>
 </head>
